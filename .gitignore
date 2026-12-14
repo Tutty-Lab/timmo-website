@@ -1,0 +1,14 @@
+# Keep reference material, generated previews and old prototypes local.
+/*
+!/.gitignore
+!/app/
+!/public/
+!/tests/
+!/README.md
+!/next.config.ts
+!/tsconfig.json
+!/playwright.config.ts
+!/package.json
+!/package-lock.json
+.env*
+*.tsbuildinfo
