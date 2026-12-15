@@ -1,0 +1,16 @@
+{
+  "name": "timmo-website",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "binding": "ASSETS", "directory": "./out", "html_handling": "none" },
+  "routes": [
+    { "pattern": "timmo.com.vn/", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/_next/*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/fonts/*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/screens/*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/icon.png*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/privacy.html*", "zone_name": "timmo.com.vn" }
+  ]
+}

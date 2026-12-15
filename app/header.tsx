@@ -49,8 +49,8 @@ export function Header() {
           <a href="#guide">Hướng dẫn</a>
           <a href="#faq">Hỏi đáp</a>
         </div>
-        <a className="pill" href="#demo">
-          Xem demo
+        <a className="pill" href="https://hrm.timmo.com.vn/">
+          Mở HRM
         </a>
         <button
           className="menu"

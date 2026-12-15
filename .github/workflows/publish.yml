@@ -1,0 +1,43 @@
+name: Publish Timmo
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timmo-website-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Tutty-Lab/timmo-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/cli" wrangler@4.173.1
+      - name: Publish static assets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: '"$RUNNER_TEMP/cli/node_modules/.bin/wrangler" deploy --config wrangler.jsonc'
+      - name: Check landing page and HRM
+        run: |
+          curl --retry 5 -fsS https://timmo.com.vn/ -o "$RUNNER_TEMP/landing.html"
+          grep -q 'Cả tiệm trong tay' "$RUNNER_TEMP/landing.html"
+          curl --retry 5 -fsS https://hrm.timmo.com.vn/ -o "$RUNNER_TEMP/hrm.html"
+          grep -q 'asset-recovery.js' "$RUNNER_TEMP/hrm.html"
