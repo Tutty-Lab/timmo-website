@@ -122,6 +122,28 @@
   </ul>
 </section>
 
+<section class="box two" id="xoa-lich">
+  <div class="say">
+    <h2><span>Lịch cũ để đó,</span>
+      <span>tên khách, giờ hẹn</span>
+      <span><mark>nằm hoài trong máy</mark>.</span>
+      <span>Muốn dọn <mark>có được không</mark>?</span>
+      <span class="hit">Bạn xoá được lịch.</span></h2>
+    <p class="sub">Một tuần, một tháng hay tất cả lịch đã qua. Xoá là xoá hẳn.</p>
+  </div>
+  <div class="slip">
+    <p class="who">Lịch đã qua</p>
+    <div class="seg" id="span" role="group" aria-label="Xoá lịch nào"></div>
+    <ul class="rows" id="past" aria-live="polite"></ul>
+    <button type="button" class="btn" id="del"></button>
+    <p class="note" id="left"></p>
+  </div>
+  <ul class="duo">
+    <li>Trong tiệm chỉ có<b>Chủ xoá được</b>Thợ không có nút này.</li>
+    <li>Khách còn xem được<b>30 ngày</b>lịch hẹn của chính họ, tính từ ngày hẹn, rồi tự mất.</li>
+  </ul>
+</section>
+
 <section class="box two t" id="hoi">
   <div class="say">
     <h2><span>Nghe thì thích,</span>
@@ -172,6 +194,15 @@ function shift(k){clearTimeout(st);off=k;$('day').innerHTML=day.map(d=>`<li><spa
   const li=[...$('day').children],b=$('sick'), end=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':'Lan báo nghỉ';b.classList.toggle('s',k);$('sickNote').innerHTML=k?'<b>Giờ hẹn giữ nguyên.</b> Khách chọn đúng Lan thì lịch vẫn nằm đó, bạn đổi thợ hoặc gọi khách.':'Bấm thử xem lịch của Lan đi đâu.'};
   if(!k)return end();b.disabled=true;b.textContent='Đang xếp lại…';let i=0;const go=()=>{if(i<li.length){const n=li[i].lastChild;n.textContent=day[i][3];n.className='n in '+(day[i][2]?'wait':'to1');i++;st=setTimeout(go,calm?0:320)}else end()};go()}
 shift(false);$('sick').onclick=()=>shift(!off);
+
+/* Bấm thử xoá lịch đã qua: chọn tuần, tháng hoặc tất cả, giống trang Giải phóng bộ nhớ trong app */
+const past=[['Tuần trước',52],['Tháng 11',210],['Tháng 10',198]], spans=[['Một tuần',[0]],['Một tháng',[1]],['Tất cả',[0,1,2]]];let sp=2,cleared=false,dt=0;
+function heap(k){clearTimeout(dt);cleared=k;const pick=spans[sp][1],b=$('del');
+  $('span').innerHTML=spans.map((s,i)=>`<button type="button" aria-pressed="${i===sp}">${s[0]}</button>`).join('');
+  $('past').innerHTML=past.map(p=>`<li><span>${p[0]}</span><b class="n">${p[1]} lịch hẹn</b></li>`).join('')+'<li><span>Hôm nay và sắp tới</span><b class="n">Giữ nguyên</b></li>';
+  const li=[...$('past').children], end=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':`Xoá ${pick.reduce((n,i)=>n+past[i][1],0)} lịch đã qua`;b.classList.toggle('s',k);$('left').innerHTML=k?'<b>Xoá hẳn rồi.</b> Danh sách khách quen vẫn còn, lịch sắp tới không bị đụng tới.':'Đây là ví dụ, bạn cứ bấm.'};
+  if(!k)return end();b.disabled=true;b.textContent='Đang xoá…';let i=0;const go=()=>{if(i<pick.length){const n=li[pick[i++]];n.className='cut';n.lastChild.textContent='Đã xoá';dt=setTimeout(go,calm?0:320)}else end()};go()}
+heap(false);$('del').onclick=()=>heap(!cleared);$('span').onclick=e=>{const b=e.target.closest('button');if(b){sp=[...$('span').children].indexOf(b);heap(false)}};
 
 /* Khách bỏ hẹn: mỗi khách 45 €, 52 tuần */
 function lost(){const n=+$('noshow').value;$('nval').textContent=n+' khách';$('gone').textContent=eur(n*45*52)+'.';fill($('noshow'))}
