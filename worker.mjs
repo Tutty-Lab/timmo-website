@@ -39,6 +39,11 @@ export default {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
-    return env.ASSETS.fetch(request);
+    const found = await env.ASSETS.fetch(request);
+    if (found.status !== 404) return found;
+    // Lúc đang đổi bản, trang mới có thể gọi ảnh chưa có: đừng để máy khách nhớ lỗi 404 suốt 30 ngày.
+    const headers = new Headers(found.headers);
+    headers.set("Cache-Control", "no-store");
+    return new Response(found.body, { status: 404, headers });
   },
 };
