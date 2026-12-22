@@ -15,8 +15,7 @@
 <header class="top"><div class="in">
   <a class="logo" href="/">timmo</a>
   <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="huong-dan.html" class="on" aria-current="page">Hướng dẫn</a></nav>
-  <a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a>
-  <a class="btn" href="/#thu">Thử 1 tháng miễn phí</a>
+  <div class="act"><a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a><a class="btn" href="/#thu">Thử 1 tháng miễn phí</a></div>
 </div></header>
 <main>
 <section class="box head">
@@ -40,6 +39,7 @@
 </dialog>
 <footer><div class="in"><a class="logo" href="/">timmo</a><p>Chưa thấy video bạn cần? Gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p></div></footer>
 <script src="clips.js"></script>
+<script>addEventListener('scroll',()=>document.body.classList.toggle('run',scrollY>8),{passive:true})</script>
 <script>
 {
 const $=id=>document.getElementById(id);

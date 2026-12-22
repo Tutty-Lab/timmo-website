@@ -8,7 +8,7 @@ function batDau(){
 if(!calm&&'IntersectionObserver' in window){document.documentElement.classList.add('js');const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -18% 0px'});document.querySelectorAll('.say,.chat>div').forEach(e=>io.observe(e))}
 
 /* Nút dưới đáy điện thoại chỉ hiện khi không thấy nút nào khác */
-let tick=0;const mark=()=>{tick=0;$('dock').classList.toggle('up',$('cta').getBoundingClientRect().bottom<0&&$('thu').getBoundingClientRect().top>innerHeight*.6)};
+let tick=0;const mark=()=>{tick=0;document.body.classList.toggle('run',scrollY>8);$('dock').classList.toggle('up',$('cta').getBoundingClientRect().bottom<0&&$('thu').getBoundingClientRect().top>innerHeight*.6)};
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(mark)},{passive:true});mark();
 
 /* Gửi số cho Timmo: cùng địa chỉ trang này, máy chủ lưu lại (worker.mjs) */
