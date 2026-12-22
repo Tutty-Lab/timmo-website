@@ -62,13 +62,29 @@
   </ul>
 </section>
 
+<section class="box two troi" id="xem">
+  <div class="say">
+    <h2><span>Nghe quảng cáo thì</span>
+      <span><mark class="lo">app nào cũng hay</mark>.</span>
+      <span>Thôi, bạn xem</span>
+      <span>thợ <mark>bấm thật</mark> đi.</span>
+      <span class="hit">Xem rồi hãy tin.</span></h2>
+    <a class="xem" href="huong-dan.html"><span>Xem cả 67 video ngắn</span></a>
+  </div>
+  <div class="phim">
+    <div class="seg" id="kenh" role="group" aria-label="Chọn video"></div>
+    <div class="man"><video id="phim" muted loop playsinline preload="none" width="1080" height="1350" poster="bia/h01.webp"></video><button type="button" id="tieng">Xem video</button></div>
+    <p class="note" id="tenphim"></p>
+  </div>
+</section>
+
 <section class="box two dao">
   <div class="say">
     <h2><span>Tuần này ở tiệm,</span>
       <span>bạn phải trả lời</span>
       <span><mark class="lo">mấy câu này</mark> mấy lần rồi?</span>
       <span class="hit">Timmo trả lời giúp.</span></h2>
-    <a class="xem" href="huong-dan.html"><span>Xem 67 video ngắn, việc nào cũng có</span></a>
+    <a class="xem" href="huong-dan.html#h12"><span>Xem thợ tự tra lương</span><time>0:58</time></a>
   </div>
   <div class="chat" id="chat"></div>
 </section>
@@ -120,6 +136,7 @@
   <div class="slip pad">
     <label class="pull" for="mins"><span>Mỗi tối <b id="mval"></b></span><input id="mins" type="range" min="0" max="90" step="5" value="45"></label>
     <label class="pull" for="hrs"><span>Tính lương cuối tháng <b id="hval"></b></span><input id="hrs" type="range" min="0" max="12" step="1" value="4"></label>
+    <div class="cot mat" id="cot"></div>
     <p class="note">Kéo thử theo tiệm bạn. Tính 26 ngày mở cửa một tháng, mỗi khách làm 1 giờ, 45&nbsp;€.</p>
   </div>
 </section>
@@ -158,14 +175,25 @@
     <h2><span>“Tháng này tiệm</span>
       <span><mark class="lo">lời hay lỗ</mark> vậy em?”</span>
       <span class="hit">Mở máy là thấy.</span></h2>
-    <p class="sub">Doanh thu trừ lương, trừ chi tiêu, app cộng trừ sẵn. Hoá đơn mua sơn thì chụp một tấm, khỏi nhét đầy ngăn kéo.</p>
+    <p class="sub">Doanh thu trừ lương, trừ chi tiêu, app cộng trừ sẵn rồi vẽ ra cho bạn. Hoá đơn mua sơn thì chụp một tấm, khỏi nhét đầy ngăn kéo.</p>
     <a class="xem" href="huong-dan.html#h20"><span>Xem ghi chi tiêu, chụp hoá đơn</span><time>0:55</time></a>
   </div>
-  <div class="shots">
-    <img src="anh/baocao.webp" width="780" height="1688" loading="lazy" alt="Màn Báo cáo tháng: doanh thu, lợi nhuận, chi tiêu và tổng lương">
-    <img src="anh/luong.webp" width="780" height="1688" loading="lazy" alt="Màn Lương tháng: tổng lương và lương của từng thợ">
+  <div class="slip bd">
+    <div class="seg" id="ve" role="group" aria-label="Chọn biểu đồ"></div>
+    <div id="hinh"></div>
   </div>
-  <p class="note w">Màn hình thật của app. Tên và số đã đổi, vì số của tiệm là chuyện riêng của tiệm.</p>
+  <p class="note w">Bấm từng mục để xem. Đây là số ví dụ.</p>
+  <div class="vd may">
+    <h3>Còn đây là màn hình thật trong app</h3>
+    <div class="the">
+      <figure><img src="anh/man-bieu-do.webp" width="560" height="976" loading="lazy" alt="Màn Báo cáo: tiền đi đâu và doanh thu theo ngày"><figcaption><b>Biểu đồ</b>Tiền đi đâu, ngày nào đông</figcaption></figure>
+      <figure><img src="anh/man-lich.webp" width="560" height="976" loading="lazy" alt="Màn Lịch ngày: mỗi thợ một cột, mỗi khách một ô màu"><figcaption><b>Lịch ngày</b>Thợ nào đang làm, giờ nào trống</figcaption></figure>
+      <figure><img src="anh/man-chot.webp" width="560" height="976" loading="lazy" alt="Màn Chốt sổ: doanh thu, giảm giá, tổng lương, chủ nhận"><figcaption><b>Chốt sổ</b>Chủ nhận bao nhiêu, tính sẵn</figcaption></figure>
+      <figure><img src="anh/man-voucher.webp" width="560" height="976" loading="lazy" alt="Màn Voucher: tổng số dư và từng phiếu"><figcaption><b>Voucher</b>Phiếu nào còn bao nhiêu tiền</figcaption></figure>
+      <figure><img src="anh/man-tho.webp" width="560" height="976" loading="lazy" alt="Màn Lương trên máy thợ"><figcaption><b>Máy thợ</b>Chỉ thấy lương của mình</figcaption></figure>
+    </div>
+    <p class="note">Tên và số trong ảnh là của tiệm mẫu.</p>
+  </div>
 </section>
 
 <section class="box two ph l">
@@ -272,9 +300,10 @@ let own1=false;$('run').onclick=()=>{own1=true;reckon(!sure)};
 if(!calm&&'IntersectionObserver' in window){let t;new IntersectionObserver(([e],o)=>{clearTimeout(t);if(own1)return o.disconnect();if(e.isIntersecting)t=setTimeout(()=>{if(!own1&&!sure)reckon(true);o.disconnect()},2200)},{threshold:1}).observe($('run'))}
 
 /* Mất bao nhiêu giờ cộng sổ, tính 26 ngày mở cửa một tháng, mỗi giờ một khách 45 € */
+const veCot=cot('cot',640,n=>n+' giờ');
 function lost(){
   const m=+$('mins').value,h=+$('hrs').value,y=Math.round(m*26*12/60+h*12);
-  $('mval').textContent=m+' phút';$('hval').textContent=h+' giờ';fill($('mins'));fill($('hrs'));
+  veCot(m*26/60+h);$('mval').textContent=m+' phút';$('hval').textContent=h+' giờ';fill($('mins'));fill($('hrs'));
   $('cost').textContent=y+' giờ.';$('worth').innerHTML=y?`Ngần ấy giờ làm được ${y}\u00a0khách, khoảng <b>${eur(y*45)}</b>.`:'Bạn giỏi hơn đa số chủ tiệm rồi.';
 }
 $('mins').oninput=$('hrs').oninput=lost;lost();
@@ -291,6 +320,36 @@ $('chat').innerHTML=[
  ['Mai','Thứ Bảy, 19:20','Voucher của khách này còn bao nhiêu tiền chị?','Thợ mở voucher ra là thấy số dư.'],
  ['Hoa','Chủ nhật, 22:15','Chị ơi, tháng này em được bao nhiêu rồi?','Thợ mở máy mình ra là thấy.']
 ].map((t,i)=>`<div><p class="when">${t[0]}, ${t[1]}</p><div class="qr"><i class="av c${i+1}">${t[0][0]}</i><p class="q">${t[2]}</p></div><p class="a">${t[3]}</p></div>`).join('');
+
+/* Video trên trang: hiện ra thì tự chạy không tiếng, bấm một cái là nghe từ đầu */
+{
+const ds=[["h01", "Ghi khách", "Thợ ghi một khách, chưa tới 4 giây."], ["h09", "Chốt sổ", "Cuối ngày, app cộng sẵn, bạn bấm chốt."], ["h24", "Lương", "Bảng lương cả tiệm, ai còn bao nhiêu."], ["h21", "Xoá sổ", "Xem và dọn dữ liệu của tiệm."]];
+const v=$('phim'),nut=$('tieng'),tk=calm||navigator.connection?.saveData;let thay=false,nghe=false;
+const nhan=()=>{nut.hidden=nghe;nut.textContent=v.paused?'Xem video':'Bật tiếng'};
+function chon(i){$('kenh').innerHTML=ds.map((d,j)=>`<button type="button" aria-pressed="${j===i}">${d[1]}</button>`).join('');$('tenphim').textContent=ds[i][2];v.poster=`bia/${ds[i][0]}.webp`;v.src=`video/${ds[i][0]}.mp4`;if(nghe||(thay&&!tk))v.play().catch(nhan);nhan()}
+v.onplay=v.onpause=nhan;
+nut.onclick=()=>{nghe=true;v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});nhan()};
+$('kenh').onclick=e=>{const b=e.target.closest('button');if(b)chon([...$('kenh').children].indexOf(b))};chon(0);
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{thay=e.isIntersecting;if(!thay)v.pause();else if(!tk&&!nghe)v.play().catch(nhan)},{threshold:.4}).observe(v);
+}
+
+/* Bốn biểu đồ giống màn Báo cáo trong app. Cùng một tháng ví dụ: tiền vào 12.290 € */
+{
+const thu=[['Lương thợ',4960,'l'],['Chi tiêu',1330,'c'],['Bạn còn',6000,'b']],vao=thu.reduce((n,x)=>n+x[1],0),pt=n=>Math.round(n/vao*100)+'%';
+const ngay=[['T2',410],['T3',380],['T4',290],['T5',430],['T6',590],['T7',740]],tho=[['Lan',4350,1],['Bạn',3140,4],['Mai',2680,2],['Hoa',2120,3]];
+const gio=[10,11,12,13,14,15,16,17,18],khach=[[0,1,1,2,2,2,2,1,1],[0,1,1,2,2,1,2,1,0],[0,0,1,1,1,1,1,1,0],[1,1,1,2,2,2,2,2,1],[1,2,2,3,3,3,4,3,2],[2,3,4,5,5,5,4,3,2]],thu7=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+const ngang=(ds,max,cls)=>`<ul class="ngang">${ds.map(([a,n,k])=>`<li class="${cls(a,n)}"><span>${k?`<i class="av c${k}">${a[0]}</i>`:''}${a}</span><u><i style="width:${n/max*100}%"></i></u><b>${eur(n)}</b></li>`).join('')}</ul>`;
+const ve={
+ 'Tiền':()=>`<p class="who">Tháng này tiền đi đâu?</p><p class="phu">Trên tổng tiền vào ${eur(vao)}</p><div class="khuc" role="img" aria-label="${thu.map(x=>x[0]+' '+pt(x[1])).join(', ')}">${thu.map(x=>`<i class="${x[2]}" style="flex:${x[1]}">${pt(x[1])}</i>`).join('')}</div><ul class="rows">${thu.map(x=>`<li><span><i class="o ${x[2]}"></i>${x[0]}</span><b class="n">${eur(x[1])}</b></li>`).join('')}</ul><p class="ket">Thu 100 €, bạn còn <b>49 €</b>.</p>`,
+ 'Ngày':()=>`<p class="who">Ngày nào đông, ngày nào vắng?</p><p class="phu">Doanh thu trung bình mỗi ngày</p>${ngang(ngay,740,(a,n)=>n===740?'cao':n===290?'thap':'')}<p class="ket"><b>Thứ Tư</b> vắng nhất, cho thợ nghỉ hôm đó là hợp.</p>`,
+ 'Giờ':()=>`<p class="who">Giờ nào kín khách?</p><p class="phu" id="oday" aria-live="polite"></p><div class="nhiet" id="nhiet" tabindex="0" role="img" aria-label="Số khách theo thứ và giờ. Đông nhất Thứ Bảy 13 tới 15 giờ, 5 khách mỗi giờ. Vắng nhất sáng Thứ Tư.">${khach.map((r,i)=>`<em>T${i+2}</em>`+r.map((n,j)=>`<i class="m${n}" data-t="${thu7[i]}, ${gio[j]} giờ: ${n} khách"></i>`).join('')).join('')}<em></em>${gio.map(g=>`<em>${g}</em>`).join('')}</div><p class="thuoc">Vắng <i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i> Đông</p><p class="ket"><b>Chiều Thứ Bảy</b> kín nhất, hôm đó xếp đủ thợ.</p>`,
+ 'Thợ':()=>`<p class="who">Ai làm ra bao nhiêu?</p><p class="phu">Doanh thu trong tháng, tính cả bạn</p>${ngang(tho,4350,()=>'')}<p class="ket"><b>Lan</b> làm nhiều nhất, ${pt(4350)} doanh thu của tiệm.</p>`};
+const ten=Object.keys(ve);
+function mo(i){$('ve').innerHTML=ten.map((x,j)=>`<button type="button" aria-pressed="${j===i}">${x}</button>`).join('');$('hinh').innerHTML=ve[ten[i]]();
+  const h=$('nhiet');if(!h)return;const o=[...h.querySelectorAll('i')];let k=49;const doc=n=>{k=Math.min(53,Math.max(0,n));o.forEach((x,j)=>x.classList.toggle('on',j===k));$('oday').textContent=o[k].dataset.t};doc(k);
+  h.onpointermove=h.onpointerdown=e=>{const n=o.indexOf(document.elementFromPoint(e.clientX,e.clientY));if(n>=0)doc(n)};h.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(d){e.preventDefault();doc(k+d)}}}
+$('ve').onclick=e=>{const b=e.target.closest('button');if(b)mo([...$('ve').children].indexOf(b))};mo(0);
+}
 
 batDau();
 }

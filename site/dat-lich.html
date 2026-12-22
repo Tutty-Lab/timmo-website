@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f63ec'/%3E%3Cpath d='M14 7v13a4 4 0 0 0 5 4M10 13h9' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="home sub1">
+<body class="home sub1 over">
 <header class="top"><div class="in">
   <a class="logo" href="/">timmo</a>
   <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html" class="on" aria-current="page">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="huong-dan.html">Hướng dẫn</a></nav>
@@ -24,23 +24,34 @@
 </div></header>
 
 <main id="dau">
-<section class="box two hero" id="dat-lich">
+<section class="box two ph hero" id="dat-lich">
+  <div class="pic"><img src="anh/ghe-trong.webp" width="1050" height="1400" alt="Ghế trống trước bàn làm móng, tiệm chưa có khách" fetchpriority="high"><div class="noi"><img src="anh/dat-lich.webp" width="780" height="1688" alt="Trang đặt lịch của tiệm trên điện thoại khách"></div></div>
   <div class="say">
     <h1><span>Người Đức quen <mark>đặt qua mạng</mark>,</span>
-      <span><mark>78%</mark> muốn có thêm nơi cho đặt.</span>
+      <span>chọn giờ trên máy, <mark>khỏi gọi ai</mark>.</span>
       <span>Tiệm bạn <mark class="lo">chỉ nhận gọi điện</mark>?</span>
       <span class="hit">Là đang mất khách.</span></h1>
-    <p class="sub">Timmo mở cho tiệm một trang đặt lịch, khách tự chọn giờ trống. <small>78% theo khảo sát Forsa tại Đức, 1/2021</small></p>
+    <p class="sub">Timmo mở cho tiệm một trang đặt lịch. Thêm khách tự đặt, <b>thêm doanh thu</b>.</p>
     <div class="cta" id="cta"><a class="btn" href="#thu">Thử 1 tháng miễn phí</a><a class="btn s" href="tel:+84387803007">Gọi hỏi</a></div>
     <a class="xem" href="huong-dan.html#b33"><span>Xem khách đặt qua mạng</span><time>0:51</time></a>
   </div>
-  <div class="shots">
-    <img src="anh/dat-lich.webp" width="780" height="1688" alt="Trang đặt lịch của tiệm: khách chọn dịch vụ và thấy giá">
-    <img src="anh/chon-gio.webp" width="780" height="1688" alt="Khách chọn giờ còn trống trong tuần">
+</section>
+
+<section class="box two troi" id="khao-sat">
+  <div class="say">
+    <h2><span>Cứ 100 người ở Đức,</span>
+      <span>mấy người mong có <mark>thêm nơi</mark></span>
+      <span>cho <mark>đặt lịch qua mạng</mark>?</span>
+      <span class="hit big">78 người.</span></h2>
+  </div>
+  <div class="slip nguoi">
+    <div class="dam" role="img" aria-label="78 trên 100 người mong có thêm nơi cho đặt lịch qua mạng"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="chu"><span><i></i>Mong có thêm nơi cho đặt</span><span><i></i>Còn lại</span></p>
+    <p class="note">Khảo sát Forsa cho Das Telefonbuch, hơn 1.000 người ở Đức, tháng 1/2021.</p>
   </div>
 </section>
 
-<section class="box two eves co">
+<section class="box two" id="tu-dat">
   <div class="say">
     <h2><span>Đang <mark>sơn dở tay</mark></span>
       <span>thì <mark class="lo">điện thoại reo</mark>.</span>
@@ -50,32 +61,43 @@
     <a class="xem" href="huong-dan.html#b14"><span>Xem app tự xếp thợ</span><time>1:02</time></a>
   </div>
   <img class="snap" src="anh/den-ban.webp?2" width="1000" height="840" loading="lazy" alt="Tay thợ đang mài móng cho khách dưới đèn bàn">
-  <div class="eve old">
-    <p>Nhận lịch qua điện thoại <strong>8 việc</strong></p>
-    <ol>
-      <li><time>10:05</time><span>Đang sơn, điện thoại reo, bỏ qua</span></li>
-      <li><time>10:20</time><span>Khách nhắn: thứ Bảy còn chỗ không?</span></li>
-      <li><time>10:50</time><span>Rảnh tay, lật sổ xem thợ nào trống</span></li>
-      <li><time>10:55</time><span>Nhắn lại: 11 giờ được không chị?</span></li>
-      <li><time>12:30</time><span>Khách trả lời: chị đặt chỗ khác rồi</span></li>
-      <li><time>14:00</time><span>Hai khách ghi trùng một giờ, một người ngồi chờ</span></li>
-      <li><time>16:00</time><span>Khách hẹn không tới, thợ ngồi chơi</span></li>
-      <li><time>21:30</time><span>Ngồi nhắn nhắc từng khách ngày mai</span></li>
-    </ol>
+  <div class="vd may cao">
+    <h3>Khách bấm, lịch tự vào sổ</h3>
+    <div class="the bon">
+      <figure><img src="anh/dat-lich.webp" width="560" height="1199" loading="lazy" alt="Trang đặt lịch của tiệm: khách chọn dịch vụ và thấy giá"><figcaption><b>1. Chọn dịch vụ</b>Khách thấy giá, khỏi hỏi</figcaption></figure>
+      <figure><img src="anh/chon-gio.webp" width="560" height="1199" loading="lazy" alt="Khách chọn giờ còn trống trong tuần"><figcaption><b>2. Chọn giờ</b>Chỉ hiện giờ còn trống</figcaption></figure>
+      <figure><img src="anh/man-lich-hen.webp" width="560" height="1199" loading="lazy" alt="Lịch trong ngày: mỗi thợ một cột, mỗi khách một ô màu"><figcaption><b>3. Vào lịch của tiệm</b>Đúng thợ làm được, đang rảnh</figcaption></figure>
+      <figure><img src="anh/man-thong-ke.webp" width="560" height="1199" loading="lazy" alt="Màn Thống kê: lịch theo ngày và giờ cao điểm"><figcaption><b>4. Tiệm đông lên</b>Ngày nào, giờ nào, thấy liền</figcaption></figure>
+    </div>
+    <p class="note">Màn hình thật của app, tên và số là của tiệm mẫu.</p>
   </div>
-  <div class="eve new">
-    <p>Khách tự đặt <strong>0 việc</strong></p>
-    <ol>
-      <li><time>10:05</time><span>Khách chọn dịch vụ, chọn giờ, bấm đặt</span></li>
-      <li><time>10:05</time><span>App xếp đúng thợ làm được và đang rảnh</span></li>
-      <li><time>10:06</time><span>Khách nhận email xác nhận bằng tiếng Đức</span></li>
-      <li><time>Thứ 6</time><span>App tự gửi email nhắc, trước giờ hẹn 24 giờ</span></li>
-      <li><time>Thứ 7</time><span>Khách tới, thợ làm</span></li>
-    </ol>
+  <ul class="duo">
+    <li>Nhận qua điện thoại<b>Bạn lật sổ</b>tìm giờ, nhắn lại, hôm trước lại nhắn nhắc.</li>
+    <li>Khách tự đặt<b>App lo hết</b>xếp thợ, gửi email, nhắc khách trước 24 giờ.</li>
+  </ul>
+</section>
+
+<section class="box two dao" id="yeu-cau">
+  <div class="say">
+    <h2><span>Thứ Bảy kín chỗ,</span>
+      <span>cả tháng <mark>38 khách</mark> xin chờ.</span>
+      <span>Tiệm <mark class="lo">bỏ luôn thì phí</mark>.</span>
+      <span>Xếp được <mark id="xnum"></mark> thôi,</span>
+      <output class="hit big" id="xsum" for="xep"></output></h2>
+    <p class="sub">doanh thu thêm mỗi tháng. Họ là <b>khách thật, đang muốn tới</b>, bạn đừng để họ sang tiệm khác.</p>
+    <a class="xem" href="huong-dan.html#b24"><span>Xem khách gửi yêu cầu khi kín lịch</span><time>0:50</time></a>
+  </div>
+  <div class="slip pad">
+    <p class="who so">Lịch yêu cầu tháng qua<b>38</b></p>
+    <p class="phu" id="xdoc" aria-live="polite"></p>
+    <div class="tuan" id="tuan" tabindex="0" role="img"></div>
+    <p class="chu"><span><i class="o l"></i>Xếp được</span><span><i class="o c"></i>Bỏ phí</span></p>
+    <label class="pull" for="xep"><span>Bạn xếp được <b id="xval"></b></span><input id="xep" type="range" min="0" max="38" step="1" value="19"></label>
+    <p class="note">Đây là số ví dụ, tính mỗi khách 45&nbsp;€. Trong app, yêu cầu mới nằm sẵn ở mục Lịch cần xử lý.</p>
   </div>
 </section>
 
-<section class="box two dao" id="nghi">
+<section class="box two" id="nghi">
   <div class="say">
     <h2><span>7 giờ sáng Lan nhắn:</span>
       <span><mark class="lo">“Chị ơi em ốm.”</mark></span>
@@ -92,7 +114,7 @@
   </div>
 </section>
 
-<section class="box two" id="bo-hen">
+<section class="box two tim" id="bo-hen">
   <div class="say">
     <h2><span>Khách hẹn rồi không tới,</span>
       <span><mark class="lo">ghế trống</mark>, thợ ngồi chơi.</span>
@@ -104,6 +126,7 @@
   <img class="snap" src="anh/vd-ghe.webp?2" width="480" height="600" loading="lazy" alt="Dãy ghế làm chân đang trống">
   <div class="slip pad">
     <label class="pull" for="noshow"><span>Mỗi tuần bỏ hẹn <b id="nval"></b></span><input id="noshow" type="range" min="0" max="10" step="1" value="2"></label>
+    <div class="cot mat" id="cot"></div>
     <p class="note">Kéo thử theo tiệm bạn. Tính mỗi khách 45&nbsp;€, 52 tuần một năm.</p>
   </div>
   <ul class="duo">
@@ -114,12 +137,11 @@
 
 <section class="box two troi" id="kin">
   <div class="say">
-    <h2><span>Thứ Bảy kín lịch,</span>
-      <span>khách hỏi, bạn <mark class="lo">lắc đầu</mark>.</span>
-      <span>Tối đóng cửa rồi,</span>
+    <h2><span>Tối đóng cửa rồi,</span>
       <span>khách <mark>mới rảnh để đặt</mark>.</span>
-      <span class="hit">Vẫn giữ được.</span></h2>
-    <a class="xem" href="huong-dan.html#b24"><span>Xem khách gửi yêu cầu khi kín lịch</span><time>0:50</time></a>
+      <span>Gọi thì <mark class="lo">không ai nghe</mark>.</span>
+      <span class="hit">Vẫn đặt được.</span></h2>
+    <a class="xem" href="huong-dan.html#b31"><span>Xem lịch mới báo về máy</span><time>0:31</time></a>
   </div>
   <div class="chat" id="chat"></div>
   <ul class="duo">
@@ -212,11 +234,22 @@ function heap(k){clearTimeout(dt);cleared=k;const pick=spans[sp][1],b=$('del');
 heap(false);$('del').onclick=()=>heap(!cleared);$('span').onclick=e=>{const b=e.target.closest('button');if(b){sp=[...$('span').children].indexOf(b);heap(false)}};
 
 /* Khách bỏ hẹn: mỗi khách 45 €, 52 tuần */
-function lost(){const n=+$('noshow').value;$('nval').textContent=n+' khách';$('gone').textContent=eur(n*45*52)+'.';fill($('noshow'))}
+const veCot=cot('cot',23400,eur);
+function lost(){const n=+$('noshow').value;veCot(n*45*52/12);$('nval').textContent=n+' khách';$('gone').textContent=eur(n*45*52)+'.';fill($('noshow'))}
 $('noshow').oninput=lost;lost();
 
+/* Lịch yêu cầu trong tháng, chia theo thứ. Kéo xem xếp được bao nhiêu người thì thêm bao nhiêu tiền */
+const xin=[3,3,4,5,9,14],thu7=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],tong=xin.reduce((a,x)=>a+x);let nhan=[],xem7=5;
+$('tuan').innerHTML=xin.map((n,i)=>`<div><b>${n}</b><u style="height:${n/14*118}px"><i class="c"></i><i class="l"></i></u><em>T${i+2}</em></div>`).join('');const cotT=[...$('tuan').children];
+function doc7(i){xem7=Math.min(5,Math.max(0,i));cotT.forEach((x,j)=>x.classList.toggle('on',j===xem7));$('xdoc').textContent=`${thu7[xem7]}: ${xin[xem7]} khách xin, xếp được ${nhan[xem7]}`}
+function xep(){const n=+$('xep').value,le=xin.map(x=>x*n/tong);nhan=le.map(Math.floor);le.map((x,i)=>[x-nhan[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,n-nhan.reduce((a,x)=>a+x)).forEach(x=>nhan[x[1]]++);
+  cotT.forEach((d,i)=>{const [c,l]=d.querySelectorAll('i');l.style.flex=nhan[i];c.style.flex=xin[i]-nhan[i];l.hidden=!nhan[i];c.hidden=nhan[i]===xin[i]});
+  $('xval').textContent=n+' khách';$('xnum').textContent=n+' người';$('xsum').textContent='+'+eur(n*45)+'.';$('tuan').setAttribute('aria-label',thu7.map((t,i)=>`${t} ${xin[i]} khách xin, xếp được ${nhan[i]}`).join(', '));doc7(xem7);fill($('xep'))}
+$('xep').oninput=xep;xep();
+$('tuan').onpointermove=$('tuan').onpointerdown=e=>{const i=cotT.findIndex(d=>{const q=d.getBoundingClientRect();return e.clientX>=q.left&&e.clientX<q.right});if(i>=0)doc7(i)};
+$('tuan').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();doc7(xem7+d)}};
+
 $('chat').innerHTML=[
- ['Anna','Thứ Bảy, 14:00','Kín mất rồi ạ? Em chờ được, có chỗ báo em nhé.','Khách bấm gửi yêu cầu. Bạn xếp được thì nhận.'],
  ['Julia','Chủ nhật, 23:40','Giờ này còn đặt cho tuần sau được không ạ?','Trang đặt lịch mở cả đêm.'],
  ['Sophie','Thứ Hai, 9:10','Em bận đột xuất, đổi sang thứ Tư được không?','Khách tự đổi trong máy, bạn thấy ngay trên lịch.']
 ].map((t,i)=>`<div><p class="when">${t[0]}, ${t[1]}</p><div class="qr"><i class="av c${i+1}">${t[0][0]}</i><p class="q">${t[2]}</p></div><p class="a">${t[3]}</p></div>`).join('');
