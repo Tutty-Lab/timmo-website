@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hướng dẫn dùng Timmo</title>
+<meta name="description" content="67 video tiếng Việt chỉ cách đặt lịch, ghi lượt làm, chia lương và quản lý tiệm bằng Timmo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f63ec'/%3E%3Cpath d='M14 7v13a4 4 0 0 0 5 4M10 13h9' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<svg hidden><symbol id="lock" viewBox="0 0 18 21"><path d="M5 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1.5" y="9" width="15" height="11" rx="3" fill="currentColor"/></symbol></svg>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html">timmo</a>
+  <a class="go" href="index.html">Trang chính</a>
+  <a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a>
+  <a class="btn" href="index.html#thu">Thử 1 tháng miễn phí</a>
+</div></header>
+<main>
+<section class="box head">
+  <h1 class="h">Bạn cần làm gì?</h1>
+  <p class="sub"><span id="total"></span> video tiếng Việt, mỗi việc khoảng một phút.</p>
+</section>
+<div class="find">
+  <input id="q" type="search" placeholder="Gõ việc cần làm, ví dụ: ứng lương" aria-label="Tìm video" autocomplete="off">
+  <div class="toc" id="chips" role="group" aria-label="Lọc video"></div>
+</div>
+<div class="list" id="list">
+  <section class="box" id="first"><h2>Mới dùng? Xem 4 video này trước</h2><div class="cards" id="posters"></div>
+    <a class="safeline" id="mine" href="#h21"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Dữ liệu là của bạn</b>Xem dữ liệu nào đang lưu và cách tự dọn.</span></a></section>
+  <div class="list" id="out"></div>
+</div>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><b id="dt"></b><button type="button" id="dx">Đóng</button></div>
+  <video id="dv" controls playsinline preload="metadata"></video>
+  <div class="df"><span id="derr" role="status"></span><button type="button" class="btn" id="dn">Video tiếp theo</button></div>
+</dialog>
+<footer><div class="in"><a class="logo" href="index.html">timmo</a><p>Chưa thấy video bạn cần? Gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p></div></footer>
+<script src="clips.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// Khi có chỗ chứa video riêng, chỉ cần đổi BASE thành địa chỉ đó.
+const BASE='video/', src=k=>BASE+k+'.mp4', bia=k=>'bia/'+k+'.jpg';
+const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const all=GROUPS.flatMap(g=>g[2]), F=['Tất cả','Đặt lịch','Quản lý tiệm','Cho thợ'];let f=F[0],now='';
+$('total').textContent=all.length;
+$('chips').innerHTML=F.map(x=>`<button type="button" aria-pressed="${x===f}">${x}</button>`).join('');
+$('posters').innerHTML=['h01','h09','b14','h14'].map(k=>{const c=all.find(x=>x[0]===k);return `<button type="button" data-c="${k}"><span><img src="${bia(k)}" width="540" height="675" alt="" loading="lazy"></span>${c[1]}</button>`}).join('');
+function draw(){
+  const w=flat($('q').value).split(/\s+/).filter(Boolean);
+  // Mỗi chữ phải khớp đầu một từ. Ưu tiên tên video, không có mới tìm theo tên nhóm.
+  const has=t=>w.every(x=>(' '+flat(t).replace(/[^a-z0-9]+/g,' ')).includes(' '+x)), byTitle=all.some(c=>has(c[1]+' '+c[3]));
+  $('first').hidden=w.length>0||f!==F[0];
+  $('out').innerHTML=GROUPS.map(([app,name,cl])=>{
+    const r=cl.filter(c=>(f===F[0]||f===app||(f===F[3]&&c[4]))&&has(byTitle?c[1]+' '+c[3]:name));
+    return r.length?`<section class="box"><h2>${name}</h2><ul class="rows out">${r.map(c=>`<li><button type="button" data-c="${c[0]}">${c[1]}<time>${mmss(c[2])}</time></button></li>`).join('')}</ul></section>`:''}).join('')||'<p class="box">Không có video nào khớp. Thử từ ngắn hơn, ví dụ “lương” hoặc “lịch”.</p>';
+}
+function open(k,play){const c=all.find(x=>x[0]===k);if(!c)return;now=k;const v=$('dv');$('derr').textContent='';$('dt').textContent=c[1];v.poster=bia(k);v.src=src(k);if(!$('dlg').open)$('dlg').showModal();if(play)v.play().catch(()=>{});history.replaceState(null,'','#'+k)}
+$('q').oninput=draw;
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=b.textContent;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+$('list').onclick=e=>{const b=e.target.closest('[data-c]');if(b)open(b.dataset.c,true)};
+$('mine').onclick=e=>{e.preventDefault();open('h21',true)};
+$('dn').onclick=()=>open(all[(all.findIndex(c=>c[0]===now)+1)%all.length][0],true);
+$('dv').onerror=()=>{if($('dlg').open)$('derr').textContent='Video chưa tải được. Kiểm tra mạng rồi mở lại.'};
+$('dx').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('dlg').onclose=()=>{const v=$('dv');v.pause();v.removeAttribute('src');v.load();history.replaceState(null,'',location.pathname)};
+draw();if(location.hash)open(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
