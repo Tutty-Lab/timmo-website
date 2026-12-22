@@ -40,20 +40,22 @@ main{display:grid;gap:10px;padding-bottom:10px}
 .pic{position:relative;margin:0 -20px}.pic>img{width:100%;height:min(80vw,420px);object-fit:cover;object-position:50% 34%;-webkit-mask:linear-gradient(#000 66%,#0000);mask:linear-gradient(#000 66%,#0000)}
 .home .ph{padding-top:0}.ph .say h1,.ph .say h2{margin-top:-12px}.ph.l .pic>img{object-position:50% 62%}.ph.l .pic>img,#thu .pic>img{-webkit-mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);mask:linear-gradient(#0000,#000 22%,#000 66%,#0000)}#thu .pic>img{height:min(66vw,360px);object-position:50% 60%}
 @keyframes in{from{opacity:0;transform:translateY(5px)}}
-.hero .safeline{justify-content:center;gap:14px;margin-top:20px;padding:0;background:none;text-align:left}
 
 /* tờ phiếu trắng nổi nhẹ */
 .slip{margin-top:26px;padding:6px 18px 18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #e9eef7,0 24px 48px -24px #1f4fb84d}.slip.pad{padding:8px 18px 18px}.slip .rows{margin-top:6px}.slip .seg{margin-top:12px}.who{padding:12px 0 2px;font-weight:600;font-size:16px}.total .off{color:#a3acbb}.slip .btn{width:100%;margin-top:14px}
 
 /* nút tự xoá */
-.cut span{color:#9aa3b2;text-decoration:line-through}.rows .cut b.n{color:var(--blue);font-weight:600;animation:in .3s}#clean{width:100%;margin-top:14px;transition:opacity .2s}#clean:disabled{opacity:.6}#kept{min-height:39px;text-align:center;text-wrap:balance}#kept b{color:var(--ink)}
-.pts .more{margin:-5px 0;padding:8px 0}.hero .safeline b{font-size:16px;color:var(--blue)}#thu .safeline{max-width:400px;margin-top:14px;padding:12px 14px;text-align:left}
+.cut span{color:#9aa3b2;text-decoration:line-through}.rows .cut b.n{color:var(--blue);font-weight:600;animation:in .3s}#clean{width:100%;margin-top:14px;transition:opacity .2s}#clean:disabled{opacity:.6}#kept{min-height:59px;text-align:center;text-wrap:balance}#kept b{color:var(--ink)}
 
 /* hai buổi tối: sổ giấy dài lê thê, Timmo vài dòng */
 .eve{margin-top:26px;padding:18px 18px 20px;border-radius:20px;background:#f3f5f9;color:var(--mute)}.eve>p{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}.eve>p strong{font-size:min(10.6vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.05em;color:#a3acbb;font-variant-numeric:tabular-nums}
 .eve ol{margin:12px 0 0;padding:0;list-style:none}.eve li{position:relative;display:flex;gap:30px;padding-bottom:14px;line-height:1.4}.eve li span{text-wrap:balance}.eve time{flex:none;width:38px;line-height:21px}.eve li:last-child{padding:0;font-weight:600}
 .eve li:before{content:"";position:absolute;left:48px;top:7px;width:7px;height:7px;border-radius:50%;background:#b4bdcb;z-index:1}.eve li:not(:last-child):after{content:"";position:absolute;left:51px;top:10px;bottom:-8px;width:1px;background:#cdd4df}
 .eve.new{margin-top:12px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px #e9eef7,0 24px 48px -24px #1f4fb866}.eve.new>p strong{color:var(--blue)}.eve.new li:before{background:var(--blue)}.eve.new li:not(:last-child):after{background:#bcd0fa}.eve.new li:last-child{color:var(--blue)}
+
+/* hai ý cạnh nhau: dòng nhạt, chữ xanh to, dòng giải thích */
+.duo{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;text-align:center;font-size:13.5px;line-height:1.45;color:var(--mute)}.duo li{padding:2px 12px;text-wrap:balance}.duo li+li{border-left:1px solid var(--line)}.duo li:first-child{padding-left:0}.duo li:last-child{padding-right:0}
+.duo b{display:block;margin:3px 0 6px;font-size:min(5.5vw,24px);line-height:1.2;font-weight:700;letter-spacing:-.04em;color:var(--blue);white-space:nowrap}
 
 /* điểm cộng, có dấu tích */
 .pts{display:grid;gap:18px;margin-top:30px}.pts li{position:relative;padding-left:34px;color:var(--mute);line-height:1.45;text-wrap:pretty}.pts b{display:block;color:var(--ink);font-size:16px}
@@ -131,9 +133,10 @@ dialog{border:0;padding:0;width:min(440px,100vw);max-width:none;max-height:100dv
   .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.two.t{align-items:start}
   .home main{display:grid;gap:20px;padding:20px 24px 24px;background:none}.home .box{padding:72px 64px}.home .two{gap:28px 72px}.say{text-align:left}.say h1,.say h2{font-size:clamp(21px,2.05vw,25px);line-height:1.52}.say .hit{margin-top:12px;font-size:clamp(38px,4vw,50px);line-height:1.12;white-space:nowrap}.say h1 .hit{margin-top:14px;font-size:clamp(44px,4.4vw,56px);line-height:1.1}.say .hit.big{font-size:88px}.say .tag{margin-left:0}
   .two>*{grid-column:2}.two>.say{grid-column:1}.home .note.w{grid-column:2;margin:0}.slip,.eve,.eve.new,.chat,.shots,.pass{margin-top:0}.slip{padding:10px 26px 24px}.slip.pad{padding:18px 26px 24px}.eve{padding:24px 28px 28px}.eve>p strong{font-size:46px}.eves .old{grid-row:1/3}.eves .new{grid-column:1;grid-row:2}.eves{grid-template-rows:auto 1fr}.eves>.say{padding-top:12px}
+  .duo{grid-column:1/3;margin-top:20px;padding-top:36px;border-top:1px solid var(--line);text-align:left;font-size:16px}.duo li:first-child{padding-right:36px}.duo li+li{padding-left:36px}.duo b{margin:4px 0 6px;font-size:36px}
   .pts{grid-column:1/3;grid-template-columns:1fr 1fr;gap:26px 72px;margin-top:20px;padding-top:36px;border-top:1px solid var(--line)}.pts b{font-size:17px}.shots{height:540px;width:100%}
   .home .ph{padding:0;overflow:hidden;gap:0;align-items:stretch}.ph .say{align-content:center;padding:56px 32px 56px 56px}.ph .say h1,.ph .say h2{margin:0}.pic{margin:0;min-height:560px}.hero .pic{min-height:640px}.home .ph .pic>img,.home #thu .pic>img{position:absolute;inset:0;height:100%;-webkit-mask:none;mask:none}.faq{margin-top:0}.home #hoi{align-items:start}#luong>.say{align-self:start;position:sticky;top:130px}.hero .pic>img{object-position:50% 40%}.ph.l .pic{grid-column:1}.ph.l .say{grid-column:2}.ph .pic{grid-row:1}.ph .say{grid-row:1}
-  .hero .safeline{justify-content:flex-start;margin-top:28px}.ask{max-width:400px}
+  .ask{max-width:400px}
   .cta{grid-template-columns:auto auto;justify-content:start;margin-top:26px}.safeline{margin-top:24px;font-size:14px}.safeline b{font-size:15px}
   .rows{margin-top:0}.rows small{font-size:14px}.sub+.rows,h2+.rows{margin-top:20px}.total strong{font-size:36px}.seg{margin-top:20px}
   .out{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:20px}.out>li:nth-last-child(2){border-bottom:0}

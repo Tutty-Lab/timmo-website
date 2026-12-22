@@ -17,7 +17,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-<svg hidden><symbol id="lock" viewBox="0 0 18 21"><path d="M5 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1.5" y="9" width="15" height="11" rx="3" fill="currentColor"/></symbol></svg>
 <header class="top"><div class="in">
   <a class="logo" href="#dau">timmo</a>
   <nav class="toc" aria-label="Mục lục"><a href="#xoa">Tự xoá</a><a href="#luong">Chia lương</a><a href="#dat-lich">Đặt lịch</a><a href="#tich-diem">Tích điểm</a><a href="#an-toan">An toàn</a><a href="#hoi">Hỏi đáp</a></nav>
@@ -39,7 +38,6 @@
       <span class="hit">Thì dùng Timmo.</span></h1>
     <p class="sub">App chia lương và đặt lịch cho tiệm nail người Việt tại châu Âu.</p>
     <div class="cta" id="cta"><a class="btn" href="#thu">Thử 1 tháng miễn phí</a><a class="btn s" href="tel:+84387803007">Gọi hỏi</a></div>
-    <a class="safeline" href="#xoa"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Dữ liệu là của bạn, bạn tự xoá.</b>Bấm một nút, sạch trong tích tắc.</span></a>
   </div>
 </section>
 
@@ -53,16 +51,14 @@
     <p class="sub">App là của bạn. Bấm một nút, sổ những ngày đã qua sạch trong tích tắc.</p>
   </div>
   <div class="slip">
-    <p class="who">Sổ của tiệm, những ngày đã qua</p>
+    <p class="who">Sổ những ngày đã qua</p>
     <ul class="rows" id="wipe" aria-live="polite"></ul>
     <button type="button" class="btn" id="clean"></button>
     <p class="note" id="kept"></p>
   </div>
-  <ul class="pts">
-    <li><b>Không phải hỏi ai</b>Chủ tiệm tự bấm trong mục Tài khoản, lúc nào cũng được.</li>
-    <li><b>Quên xoá cũng không nằm mãi</b>Chi tiết từng lượt làm tự xoá sau 7 đến 60 ngày.</li>
-    <li><b>Xoá là xoá hẳn</b>Trong app không lấy lại được. Cần gì cho kế toán thì bạn lưu ra trước.</li>
-    <li><b>Xem tận mắt</b><a class="more" href="huong-dan.html#h21">Video 55 giây: xem và dọn dữ liệu</a></li>
+  <ul class="duo">
+    <li>App giữ nhiều nhất<b>60 ngày</b>chi tiết từng lượt làm, rồi tự xoá.</li>
+    <li>Máy thợ chỉ thấy<b>Phần của mình</b>không thấy doanh thu, không thấy lương người khác.</li>
   </ul>
 </section>
 
@@ -213,9 +209,9 @@
       <span class="hit">Ai xem phần nấy.</span></h2>
   </div>
   <div class="slip"><div class="seg" id="who" role="group" aria-label="Ai đang xem"></div><ul class="rows" id="see" aria-live="polite"></ul></div>
-  <ul class="pts">
-    <li><b>Hỏng máy không mất sổ</b>Đăng nhập máy khác là thấy lại. Đổi mật khẩu thì máy cũ phải đăng nhập lại.</li>
-    <li><b>Máy chủ ở châu Âu</b>Đường truyền được mã hoá, mỗi người một tài khoản và mật khẩu riêng.</li>
+  <ul class="duo">
+    <li>Thợ mất máy thì<b>Đổi mật khẩu</b>là máy cũ phải đăng nhập lại. Sổ vẫn còn.</li>
+    <li>Máy chủ đặt ở<b>Châu Âu</b>Đường truyền mã hoá, mỗi người một mật khẩu.</li>
   </ul>
 </section>
 
@@ -230,7 +226,6 @@
     <details><summary>“Tôi không có thời gian ngồi cài”</summary><p>Bạn gửi bảng giá. Timmo nhập sẵn dịch vụ, giá và tài khoản thợ, bạn chỉ xem lại.</p></details>
     <details><summary>“Tiệm tôi mỗi thợ một kiểu lương”</summary><p>Mỗi thợ cài riêng được: ăn chia, lương giờ hoặc lương cố định theo tháng, có hay không có lương đảm bảo. <a href="huong-dan.html#h10">Xem 3 cách tính lương</a>.</p></details>
     <details><summary>“Thợ có thấy tiền của người khác không?”</summary><p>Không. Thợ xem thu nhập của chính mình trên máy thợ. Chỉ chủ và người được chủ giao quyền quản lý mới thấy số của cả tiệm.</p></details>
-    <details><summary>“Tôi tự xoá dữ liệu được không?”</summary><p>Được, lúc nào cũng được. Trong mục Tài khoản, bấm Giải phóng bộ nhớ là xoá lượt làm, sổ đã chốt, chi tiêu và tiền ứng của những ngày đã qua. Hồ sơ khách vẫn còn để bạn nhận ra khách quen. Xoá rồi không lấy lại được trong app, nên cần gì cho kế toán thì lưu ra trước. <a href="huong-dan.html#h21">Xem video</a>.</p></details>
     <details><summary>“Có phải mua thêm máy không?”</summary><p>Không. Chủ và thợ dùng luôn điện thoại đang có. Mất điện thoại thì đăng nhập máy khác, dữ liệu của tiệm vẫn còn.</p></details>
   </div>
 </section>
@@ -248,7 +243,6 @@
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn">Nhận 1 tháng miễn phí</button>
     </form>
-    <a class="safeline" href="#xoa"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Thử xong không ưng?</b>Bạn tự xoá sổ trong app, không phải hỏi ai.</span></a>
     <p class="note" id="asked" role="status">Số của bạn chỉ dùng để gọi tư vấn. Hoặc gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p>
   </div>
 </section>
@@ -292,7 +286,7 @@ reckon(calm);
 /* bấm thử nút dọn: từng dòng gạch đi, đúng những gì app xoá */
 const book=[['Lượt làm','412 lượt'],['Sổ đã chốt','26 ngày'],['Chi tiêu','18 khoản'],['Tiền ứng của thợ','300 €']];let gone=false,wt=0;
 function shelf(k){clearTimeout(wt);gone=k;$('wipe').innerHTML=book.map(([a,b])=>`<li><span>${a}</span><b class="n">${b}</b></li>`).join('');const li=[...$('wipe').children],b=$('clean');
-  const end=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':'Bấm thử để xoá';b.classList.toggle('s',k);$('kept').innerHTML=k?'<b>Sạch rồi.</b> Bảng giá, tài khoản thợ và khách quen vẫn còn, mai mở tiệm như thường.':'Đây là ví dụ, bạn cứ bấm.'};
+  const end=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':'Bấm thử để xoá';b.classList.toggle('s',k);$('kept').innerHTML=k?'<b>Sạch rồi.</b> Bảng giá, tài khoản thợ, khách quen vẫn còn. Xoá thật là xoá hẳn, cần gì cho kế toán thì lưu ra trước.':'Đây là ví dụ, bạn cứ bấm.'};
   if(!k)return end();b.disabled=true;b.textContent='Đang xoá…';let i=0;const go=()=>{if(i<li.length){li[i].className='cut';li[i++].lastChild.textContent='Đã xoá';wt=setTimeout(go,calm?0:260)}else end()};go()}
 shelf(false);$('clean').onclick=()=>shelf(!gone);
 let own1=false;$('run').onclick=()=>{own1=true;reckon(!sure)};
