@@ -70,7 +70,7 @@ $('dv').onerror=()=>{if($('dlg').open)$('derr').textContent='Video chưa tải �
 $('dx').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('dlg').onclose=()=>{const v=$('dv');v.pause();v.removeAttribute('src');v.load();history.replaceState(null,'',location.pathname)};
-draw();if(location.hash)open(location.hash.slice(1),false);
+draw();if(location.hash)open(location.hash.slice(1),true);
 }
 </script>
 </body>
