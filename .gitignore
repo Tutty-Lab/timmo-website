@@ -16,3 +16,5 @@
 !/worker.mjs
 !/wrangler.jsonc
 !/site/
+!/video-worker.mjs
+!/wrangler.video.jsonc

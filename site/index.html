@@ -6,8 +6,10 @@
 <title>Timmo cho tiệm nail</title>
 <meta name="description" content="Lười tính lương, ngán cộng sổ, mà vẫn sợ không an toàn? Thì dùng Timmo. App cộng lượt làm, chia giảm giá, trừ ngày nghỉ, trừ tiền ứng và gom thu chi cho tiệm nail người Việt tại châu Âu.">
 <meta property="og:title" content="Lười tính lương, ngán cộng sổ, mà vẫn sợ không an toàn? Thì dùng Timmo.">
-<meta property="og:description" content="App cho tiệm nail người Việt tại châu Âu: chia lương, thu chi, khách tự đặt lịch.">
-<meta property="og:image" content="anh/tho-va-khach.jpg">
+<meta property="og:description" content="App cho tiệm nail người Việt tại châu Âu: chia lương, thu chi, khách tự đặt lịch. Dữ liệu là của bạn, bạn tự xoá.">
+<meta property="og:image" content="https://timmo.com.vn/anh/chia-se.jpg">
+<meta property="og:url" content="https://timmo.com.vn/">
+<link rel="canonical" href="https://timmo.com.vn/">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -18,7 +20,7 @@
 <svg hidden><symbol id="lock" viewBox="0 0 18 21"><path d="M5 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1.5" y="9" width="15" height="11" rx="3" fill="currentColor"/></symbol></svg>
 <header class="top"><div class="in">
   <a class="logo" href="#dau">timmo</a>
-  <nav class="toc" aria-label="Mục lục"><a href="#luong">Chia lương</a><a href="#dat-lich">Đặt lịch</a><a href="#tich-diem">Tích điểm</a><a href="#an-toan">An toàn</a><a href="#hoi">Hỏi đáp</a></nav>
+  <nav class="toc" aria-label="Mục lục"><a href="#xoa">Tự xoá</a><a href="#luong">Chia lương</a><a href="#dat-lich">Đặt lịch</a><a href="#tich-diem">Tích điểm</a><a href="#an-toan">An toàn</a><a href="#hoi">Hỏi đáp</a></nav>
   <a class="go" href="huong-dan.html">Hướng dẫn</a>
   <a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a>
   <a class="btn" href="#thu">Thử 1 tháng miễn phí</a>
@@ -26,7 +28,7 @@
 
 <main id="dau">
 <section class="box two ph hero">
-  <div class="pic"><img src="anh/tho-va-khach.jpg" width="1125" height="1500" alt="Thợ nail người Việt đang cười nói với khách ở bàn làm móng" fetchpriority="high"></div>
+  <div class="pic"><img src="anh/tho-va-khach.webp" width="1125" height="1500" alt="Thợ nail người Việt đang cười nói với khách ở bàn làm móng" fetchpriority="high"></div>
   <div class="say">
     <h1><span><mark>Lười tính lương</mark>,</span>
       <span><mark>ngán cộng sổ</mark>,</span>
@@ -37,8 +39,31 @@
       <span class="hit">Thì dùng Timmo.</span></h1>
     <p class="sub">App chia lương và đặt lịch cho tiệm nail người Việt tại châu Âu.</p>
     <div class="cta" id="cta"><a class="btn" href="#thu">Thử 1 tháng miễn phí</a><a class="btn s" href="tel:+84387803007">Gọi hỏi</a></div>
-    <a class="safeline" href="#an-toan"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Dữ liệu là của bạn</b>Bấm một nút là dọn trong tích tắc.<br>Tiện, bảo mật, an toàn.</span></a>
+    <a class="safeline" href="#xoa"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Dữ liệu là của bạn, bạn tự xoá.</b>Bấm một nút, sạch trong tích tắc.</span></a>
   </div>
+</section>
+
+<section class="box two" id="xoa">
+  <div class="say">
+    <h2><span>Đưa sổ lên app</span>
+      <span>thì <mark>sợ người khác xem</mark>?</span>
+      <span>Lưu vào rồi</span>
+      <span>lại <mark>sợ không xoá được</mark>?</span>
+      <span class="hit">Bạn tự xoá được.</span></h2>
+    <p class="sub">App là của bạn. Bấm một nút, sổ những ngày đã qua sạch trong tích tắc.</p>
+  </div>
+  <div class="slip">
+    <p class="who">Sổ của tiệm, những ngày đã qua</p>
+    <ul class="rows" id="wipe" aria-live="polite"></ul>
+    <button type="button" class="btn" id="clean"></button>
+    <p class="note" id="kept"></p>
+  </div>
+  <ul class="pts">
+    <li><b>Không phải hỏi ai</b>Chủ tiệm tự bấm trong mục Tài khoản, lúc nào cũng được.</li>
+    <li><b>Quên xoá cũng không nằm mãi</b>Chi tiết từng lượt làm tự xoá sau 7 đến 60 ngày.</li>
+    <li><b>Xoá là xoá hẳn</b>Trong app không lấy lại được. Cần gì cho kế toán thì bạn lưu ra trước.</li>
+    <li><b>Xem tận mắt</b><a class="more" href="huong-dan.html#h21">Video 55 giây: xem và dọn dữ liệu</a></li>
+  </ul>
 </section>
 
 <section class="box two">
@@ -127,14 +152,14 @@
     <p class="sub">Doanh thu trừ lương, trừ chi tiêu, app cộng trừ sẵn. Hoá đơn mua sơn thì chụp một tấm, khỏi nhét đầy ngăn kéo.</p>
   </div>
   <div class="shots">
-    <img src="anh/baocao.jpg" width="780" height="1688" loading="lazy" alt="Màn Báo cáo tháng: doanh thu, lợi nhuận, chi tiêu và tổng lương">
-    <img src="anh/luong.jpg" width="780" height="1688" loading="lazy" alt="Màn Lương tháng: tổng lương và lương của từng thợ">
+    <img src="anh/baocao.webp" width="780" height="1688" loading="lazy" alt="Màn Báo cáo tháng: doanh thu, lợi nhuận, chi tiêu và tổng lương">
+    <img src="anh/luong.webp" width="780" height="1688" loading="lazy" alt="Màn Lương tháng: tổng lương và lương của từng thợ">
   </div>
   <p class="note w">Màn hình thật của app. Tên và số đã đổi, vì số của tiệm là chuyện riêng của tiệm.</p>
 </section>
 
 <section class="box two ph l">
-  <div class="pic"><img src="anh/tiem.jpg" width="854" height="1067" loading="lazy" alt="Ghế trống bên bàn làm móng trong một tiệm nail"></div>
+  <div class="pic"><img src="anh/tiem.webp" width="854" height="1067" loading="lazy" alt="Ghế trống bên bàn làm móng trong một tiệm nail"></div>
   <div class="say">
     <h2><span>Đón con,</span>
       <span>đi khám,</span>
@@ -154,8 +179,8 @@
     <p class="sub">Khách Tây quen vậy rồi: <b>64%</b> người Đức đã từng đặt lịch bác sĩ qua mạng. <small>Khảo sát Bitkom, 12/2025</small></p>
   </div>
   <div class="shots">
-    <img src="anh/dat-lich.jpg" width="780" height="1688" loading="lazy" alt="Trang đặt lịch của tiệm: khách chọn dịch vụ và thấy giá">
-    <img src="anh/chon-gio.jpg" width="780" height="1688" loading="lazy" alt="Khách chọn giờ còn trống trong tuần">
+    <img src="anh/dat-lich.webp" width="780" height="1688" loading="lazy" alt="Trang đặt lịch của tiệm: khách chọn dịch vụ và thấy giá">
+    <img src="anh/chon-gio.webp" width="780" height="1688" loading="lazy" alt="Khách chọn giờ còn trống trong tuần">
   </div>
   <ul class="pts">
     <li><b>23:40 khách vẫn đặt được</b>Trang của tiệm có tiếng Đức, Anh, Ba Lan, Séc và Việt.</li>
@@ -184,20 +209,15 @@
   <div class="say">
     <h2><span>Sổ để ở quầy,</span>
       <span><mark>ai cầm lên cũng đọc được</mark>.</span>
-      <span>Đưa lên app</span>
-      <span>lại <mark>sợ bị lộ</mark>?</span>
+      <span>Trong Timmo thì không.</span>
       <span class="hit">Ai xem phần nấy.</span></h2>
   </div>
   <div class="slip"><div class="seg" id="who" role="group" aria-label="Ai đang xem"></div><ul class="rows" id="see" aria-live="polite"></ul></div>
   <ul class="pts">
-    <li><b>Dữ liệu là của bạn</b>Bấm một nút là dọn trong tích tắc lượt làm, lương, chi tiêu của những ngày đã qua. Không phải hỏi ai.</li>
-    <li><b>Không giữ mãi</b>Bạn quên dọn thì chi tiết từng lượt làm cũng tự xoá sau 7 đến 60 ngày.</li>
     <li><b>Hỏng máy không mất sổ</b>Đăng nhập máy khác là thấy lại. Đổi mật khẩu thì máy cũ phải đăng nhập lại.</li>
     <li><b>Máy chủ ở châu Âu</b>Đường truyền được mã hoá, mỗi người một tài khoản và mật khẩu riêng.</li>
   </ul>
 </section>
-
-<!-- CHỜ THÔNG TIN THẬT: thêm khối "Tiệm khác nói gì" (câu khen, tên chủ, thành phố) và khối "Giá" (… € / tháng) ở đây. -->
 
 <section class="box two t" id="hoi">
   <div class="say">
@@ -216,7 +236,7 @@
 </section>
 
 <section class="box two ph" id="thu">
-  <div class="pic"><img src="anh/son.jpg" width="1400" height="1050" loading="lazy" alt="Những chai sơn gel nắp vàng xếp trên bàn trắng"></div>
+  <div class="pic"><img src="anh/son.webp" width="1200" height="900" loading="lazy" alt="Những chai sơn gel nắp vàng xếp trên bàn trắng"></div>
   <div class="say">
     <h2><span>Tháng đầu <mark>không tốn đồng nào</mark>,</span>
       <span>sổ giấy cứ để đó,</span>
@@ -225,8 +245,10 @@
     <p class="sub">Bạn gửi bảng giá, Timmo nhập sẵn dịch vụ và tài khoản thợ.</p>
     <form class="ask" id="ask">
       <label for="phone">Số điện thoại của bạn<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 …" minlength="7" required></label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn">Nhận 1 tháng miễn phí</button>
     </form>
+    <a class="safeline" href="#xoa"><svg class="lock" aria-hidden="true"><use href="#lock"/></svg><span><b>Thử xong không ưng?</b>Bạn tự xoá sổ trong app, không phải hỏi ai.</span></a>
     <p class="note" id="asked" role="status">Số của bạn chỉ dùng để gọi tư vấn. Hoặc gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p>
   </div>
 </section>
@@ -234,7 +256,7 @@
 
 <footer><div class="in">
   <a class="logo" href="#dau">timmo</a>
-  <nav aria-label="Cuối trang"><a href="huong-dan.html">Hướng dẫn</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="https://timmo.com.vn/privacy.html">Chính sách quyền riêng tư</a></nav>
+  <nav aria-label="Cuối trang"><a href="huong-dan.html">Hướng dẫn</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="privacy.html">Chính sách quyền riêng tư</a></nav>
   <p>Công ty TNHH TuttyLab, mã số thuế 0319610602<br>Tầng 3, VietPhone Building, 320 Lê Quang Định, phường Bình Lợi Trung, TP. Hồ Chí Minh</p>
   <p>Tên khách, tên thợ và số tiền trên trang là ví dụ.</p>
 </div></footer>
@@ -267,6 +289,12 @@ function reckon(k){
   if(!k||calm){pay.forEach((_,i)=>put(i));end()}else{pay.forEach((_,i)=>setTimeout(put,i*130,i));setTimeout(end,pay.length*130+120)}
 }
 reckon(calm);
+/* bấm thử nút dọn: từng dòng gạch đi, đúng những gì app xoá */
+const book=[['Lượt làm','412 lượt'],['Sổ đã chốt','26 ngày'],['Chi tiêu','18 khoản'],['Tiền ứng của thợ','300 €']];let gone=false,wt=0;
+function shelf(k){clearTimeout(wt);gone=k;$('wipe').innerHTML=book.map(([a,b])=>`<li><span>${a}</span><b class="n">${b}</b></li>`).join('');const li=[...$('wipe').children],b=$('clean');
+  const end=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':'Bấm thử để xoá';b.classList.toggle('s',k);$('kept').innerHTML=k?'<b>Sạch rồi.</b> Bảng giá, tài khoản thợ và khách quen vẫn còn, mai mở tiệm như thường.':'Đây là ví dụ, bạn cứ bấm.'};
+  if(!k)return end();b.disabled=true;b.textContent='Đang xoá…';let i=0;const go=()=>{if(i<li.length){li[i].className='cut';li[i++].lastChild.textContent='Đã xoá';wt=setTimeout(go,calm?0:260)}else end()};go()}
+shelf(false);$('clean').onclick=()=>shelf(!gone);
 let own1=false;$('run').onclick=()=>{own1=true;reckon(!sure)};
 /* Đọc hết dãy mà chưa bấm thì Timmo tự tính một lần */
 if(!calm&&'IntersectionObserver' in window){let t;new IntersectionObserver(([e],o)=>{clearTimeout(t);if(own1)return o.disconnect();if(e.isIntersecting)t=setTimeout(()=>{if(!own1&&!sure)reckon(true);o.disconnect()},2200)},{threshold:1}).observe($('run'))}
@@ -308,8 +336,17 @@ const toc=[...document.querySelectorAll('.toc a')], secs=toc.map(a=>document.que
 let tick=0;const mark=()=>{tick=0;const y=innerHeight*.35;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});toc.forEach((a,i)=>a.classList.toggle('on',i===k));const past=$('cta').getBoundingClientRect().bottom<0;document.body.classList.toggle('past',past);$('dock').classList.toggle('up',past&&$('thu').getBoundingClientRect().top>innerHeight*.6)};
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(mark)},{passive:true});mark();
 
-/* Bản mẫu: form chưa nối với nơi nhận. */
-$('ask').onsubmit=e=>{e.preventDefault();$('asked').textContent='Đây là bản mẫu, số của bạn chưa được gửi đi.'};
+/* Gửi số cho Timmo: cùng địa chỉ trang này, máy chủ lưu lại (worker.mjs) */
+$('ask').onsubmit=async e=>{
+  e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),say=t=>$('asked').textContent=t;if(b.disabled)return;
+  b.disabled=true;say('Đang gửi…');
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),product:'Thử 1 tháng'}),signal:AbortSignal.timeout(12000)}), d=await r.json().catch(()=>({}));
+    if(r.ok&&d.saved){f.reset();say('Timmo nhận được số rồi, sẽ gọi lại cho bạn.')}
+    else say(r.status===400?'Số điện thoại chưa đúng, bạn xem lại giúp.':r.status===429?'Bạn gửi hơi nhiều lần. Đợi một phút rồi gửi lại nhé.':'Chưa gửi được. Bạn gọi giúp +84 387 803 007 nhé.');
+  }catch{say('Chưa gửi được. Bạn gọi giúp +84 387 803 007 nhé.')}
+  b.disabled=false;
+};
 }
 </script>
 </body>

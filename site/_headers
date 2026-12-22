@@ -1,0 +1,6 @@
+/anh/*
+  Cache-Control: public, max-age=2592000
+/bia/*
+  Cache-Control: public, max-age=2592000
+/icon.png
+  Cache-Control: public, max-age=2592000

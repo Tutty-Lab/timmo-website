@@ -13,10 +13,10 @@
 <body class="guide">
 <svg hidden><symbol id="lock" viewBox="0 0 18 21"><path d="M5 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="1.5" y="9" width="15" height="11" rx="3" fill="currentColor"/></symbol></svg>
 <header class="top"><div class="in">
-  <a class="logo" href="index.html">timmo</a>
-  <a class="go" href="index.html">Trang chính</a>
+  <a class="logo" href="/">timmo</a>
+  <a class="go" href="/">Trang chính</a>
   <a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a>
-  <a class="btn" href="index.html#thu">Thử 1 tháng miễn phí</a>
+  <a class="btn" href="/#thu">Thử 1 tháng miễn phí</a>
 </div></header>
 <main>
 <section class="box head">
@@ -38,13 +38,13 @@
   <video id="dv" controls playsinline preload="metadata"></video>
   <div class="df"><span id="derr" role="status"></span><button type="button" class="btn" id="dn">Video tiếp theo</button></div>
 </dialog>
-<footer><div class="in"><a class="logo" href="index.html">timmo</a><p>Chưa thấy video bạn cần? Gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p></div></footer>
+<footer><div class="in"><a class="logo" href="/">timmo</a><p>Chưa thấy video bạn cần? Gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p></div></footer>
 <script src="clips.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 // Khi có chỗ chứa video riêng, chỉ cần đổi BASE thành địa chỉ đó.
-const BASE='video/', src=k=>BASE+k+'.mp4', bia=k=>'bia/'+k+'.jpg';
+const BASE='video/', src=k=>BASE+k+'.mp4', bia=k=>'bia/'+k+'.webp';
 const flat=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 const all=GROUPS.flatMap(g=>g[2]), F=['Tất cả','Đặt lịch','Quản lý tiệm','Cho thợ'];let f=F[0],now='';

@@ -1,27 +1,25 @@
 # Timmo Website
 
-Bản chính dùng Next.js App Router, React, TypeScript và CSS. Giao diện B dùng Be Vietnam Pro và ảnh demo cục bộ. Booking, HRM và xem trước Loyalty chỉ thao tác trên dữ liệu mẫu trong trình duyệt.
+Trang bán hàng ở https://timmo.com.vn. HTML, CSS, JS tĩnh trong `site/`, không cần build.
 
-## Phát triển
+| Phần | Ở đâu | Đăng lên thế nào |
+| --- | --- | --- |
+| Trang chính, hướng dẫn, quyền riêng tư | `site/` + `worker.mjs` | Push `main` là tự lên (`.github/workflows/publish.yml`) |
+| 67 video hướng dẫn | `media/video/` + `video-worker.mjs` | Chạy tay: `npx wrangler deploy --config wrangler.video.jsonc` |
 
-Dùng Node.js 22 và npm. Chạy trong thư mục timmo-website.
+- Video nặng 137 MB nên **không nằm trong git**. Bản gốc ở máy của Tùng, thư mục `timmo-website-mau/video`.
+- Form cuối trang gửi `POST /`, `worker.mjs` lưu vào D1 `timmo-website-enquiries`, bảng `enquiries`. Chưa có thông báo khi có số mới, phải mở bảng ra xem:
+  `npx wrangler d1 execute timmo-website-enquiries --remote --command "select * from enquiries order by id desc limit 20"`
+- Cache: ảnh giữ 30 ngày trên máy khách (`site/_headers`), video 7 ngày (`video-worker.mjs`), HTML, CSS, JS luôn hỏi lại bản mới. **Thay ảnh thì đặt tên tệp mới**, không thì khách cũ còn thấy ảnh cũ tới 30 ngày.
+- Ảnh dùng WebP, nén bằng `cwebp -q 76 -m 6`. Riêng `chia-se.jpg` là ảnh hiện khi chia sẻ link nên để JPG.
+- `timmo.com.vn/*` còn lại là app quản lý. Thêm tệp ở đường dẫn mới thì phải thêm `routes` trong `wrangler.jsonc`.
+
+## Xem thử trên máy
 
 ```sh
-npm ci
-npm run dev
+npx wrangler dev --config wrangler.jsonc --local
 ```
 
-Mở [localhost:3000](http://127.0.0.1:3000). Thay đổi trang ở app/page.tsx, giao diện ở app/globals.css, dữ liệu hướng dẫn ở app/lessons.ts. Ảnh và phông chữ nằm trong public.
+## Bản cũ
 
-## Kiểm tra bản xuất tĩnh
-
-```sh
-npm run typecheck
-npm run build
-npm test
-npm run preview
-```
-
-Bản build nằm trong out/. Xem qua [localhost:3077](http://127.0.0.1:3077). Lệnh preview dùng Python 3 để phục vụ riêng thư mục out ở localhost. Nếu cổng đã chạy bản preview có thể mở ngay. Playwright tự khởi động preview khi cần. Windows dùng Edge. Hệ điều hành khác dùng Chromium qua `npx playwright install chromium`.
-
-Kiểm thử menu, ba sản phẩm, lịch hẹn, tiền chia, voucher, 13 bước hướng dẫn và FAQ ở 320, 390, 820, 1024, 1440 px. Hai ảnh toàn trang nằm trong test-results sau khi chạy.
+`app/`, `public/`, `tests/` là bản Next.js trước đây, không còn được đăng. Bản chạy tới 22/12/2026 là version `d28d037b-5d3b-486a-947f-9ddf27d9e89f`, quay lại bằng `npx wrangler rollback d28d037b-5d3b-486a-947f-9ddf27d9e89f --name timmo-website`.

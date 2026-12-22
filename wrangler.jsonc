@@ -4,13 +4,30 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "binding": "ASSETS", "directory": "./out", "html_handling": "none" },
+  "assets": { "binding": "ASSETS", "directory": "./site", "html_handling": "none" },
+  "d1_databases": [
+    {
+      "binding": "CONTACTS",
+      "database_name": "timmo-website-enquiries",
+      "database_id": "571cfe0f-e366-4ffe-b071-035f6d476ea9"
+    }
+  ],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "106101", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // timmo.com.vn/* còn lại là app quản lý (Pages), nên chỉ nhận đúng các đường dẫn của trang này.
+  // /_next, /fonts, /screens: giữ để quay lại bản cũ được bằng `wrangler rollback`.
   "routes": [
     { "pattern": "timmo.com.vn/", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/huong-dan.html*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/style.css*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/clips.js*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/anh/*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/bia/*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/icon.png*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/privacy.html*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/_next/*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/fonts/*", "zone_name": "timmo.com.vn" },
-    { "pattern": "timmo.com.vn/screens/*", "zone_name": "timmo.com.vn" },
-    { "pattern": "timmo.com.vn/icon.png*", "zone_name": "timmo.com.vn" },
-    { "pattern": "timmo.com.vn/privacy.html*", "zone_name": "timmo.com.vn" }
+    { "pattern": "timmo.com.vn/screens/*", "zone_name": "timmo.com.vn" }
   ]
 }

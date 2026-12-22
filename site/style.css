@@ -45,6 +45,10 @@ main{display:grid;gap:10px;padding-bottom:10px}
 /* tờ phiếu trắng nổi nhẹ */
 .slip{margin-top:26px;padding:6px 18px 18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #e9eef7,0 24px 48px -24px #1f4fb84d}.slip.pad{padding:8px 18px 18px}.slip .rows{margin-top:6px}.slip .seg{margin-top:12px}.who{padding:12px 0 2px;font-weight:600;font-size:16px}.total .off{color:#a3acbb}.slip .btn{width:100%;margin-top:14px}
 
+/* nút tự xoá */
+.cut span{color:#9aa3b2;text-decoration:line-through}.rows .cut b.n{color:var(--blue);font-weight:600;animation:in .3s}#clean{width:100%;margin-top:14px;transition:opacity .2s}#clean:disabled{opacity:.6}#kept{min-height:39px;text-align:center;text-wrap:balance}#kept b{color:var(--ink)}
+.pts .more{margin:-5px 0;padding:8px 0}.hero .safeline b{font-size:16px;color:var(--blue)}#thu .safeline{max-width:400px;margin-top:14px;padding:12px 14px;text-align:left}
+
 /* hai buổi tối: sổ giấy dài lê thê, Timmo vài dòng */
 .eve{margin-top:26px;padding:18px 18px 20px;border-radius:20px;background:#f3f5f9;color:var(--mute)}.eve>p{display:flex;justify-content:space-between;align-items:baseline;font-weight:500}.eve>p strong{font-size:min(10.6vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.05em;color:#a3acbb;font-variant-numeric:tabular-nums}
 .eve ol{margin:12px 0 0;padding:0;list-style:none}.eve li{position:relative;display:flex;gap:30px;padding-bottom:14px;line-height:1.4}.eve li span{text-wrap:balance}.eve time{flex:none;width:38px;line-height:21px}.eve li:last-child{padding:0;font-weight:600}
@@ -96,6 +100,7 @@ details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{
 summary:after{content:"";flex:none;width:7px;height:7px;margin:-3px 4px 0 0;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}[open]>summary:after{transform:rotate(225deg);margin-top:4px}details p{color:var(--mute);padding-bottom:14px;text-wrap:pretty}
 
 /* để lại số */
+.trap{position:absolute!important;left:-9999px!important;width:1px!important}.ask .btn:disabled{opacity:.6}
 .ask{display:grid;gap:10px;margin-top:18px;text-align:left}.ask label{font-size:13px;color:var(--mute)}
 .ask input,.find input{display:block;width:100%;height:46px;margin-top:5px;padding:0 14px;border:1px solid #cfd6e2;border-radius:8px;background:#fff;font-size:16px}.ask input:focus,.find input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #1f63ec24}
 ::placeholder{color:#747b8a;opacity:1}
