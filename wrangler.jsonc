@@ -19,7 +19,10 @@
   // /_next, /fonts, /screens: giữ để quay lại bản cũ được bằng `wrangler rollback`.
   "routes": [
     { "pattern": "timmo.com.vn/", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/dat-lich.html*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/tich-diem.html*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/huong-dan.html*", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/chung.js*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/style.css*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/clips.js*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/anh/*", "zone_name": "timmo.com.vn" },

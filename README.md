@@ -4,12 +4,13 @@ Trang bán hàng ở https://timmo.com.vn. HTML, CSS, JS tĩnh trong `site/`, kh
 
 | Phần | Ở đâu | Đăng lên thế nào |
 | --- | --- | --- |
-| Trang chính, hướng dẫn, quyền riêng tư | `site/` + `worker.mjs` | Push `main` là tự lên (`.github/workflows/publish.yml`) |
+| `index.html` (quản lý tiệm), `dat-lich.html`, `tich-diem.html`, `huong-dan.html`, `privacy.html` | `site/` + `worker.mjs` | Push `main` là tự lên (`.github/workflows/publish.yml`) |
 | 67 video hướng dẫn | `media/video/` + `video-worker.mjs` | Chạy tay: `npx wrangler deploy --config wrangler.video.jsonc` |
 
 - Video nặng 137 MB nên **không nằm trong git**. Bản gốc ở thư mục `timmo-website-mau/video`.
 - Form cuối trang gửi `POST /`, `worker.mjs` lưu vào D1 `timmo-website-enquiries`, bảng `enquiries`. Chưa có thông báo khi có số mới, phải mở bảng ra xem:
   `npx wrangler d1 execute timmo-website-enquiries --remote --command "select * from enquiries order by id desc limit 20"`
+- Tab trên cùng chép ở đầu bốn trang, sửa thì sửa cả bốn. Phần dùng chung (gửi form, nút dưới đáy) nằm trong `site/chung.js`.
 - Cache: ảnh giữ 30 ngày trên máy khách (`site/_headers`), video 7 ngày (`video-worker.mjs`), HTML, CSS, JS luôn hỏi lại bản mới. **Thay ảnh thì đặt tên tệp mới**, không thì khách cũ còn thấy ảnh cũ tới 30 ngày.
 - Ảnh dùng WebP, nén bằng `cwebp -q 76 -m 6`. Riêng `chia-se.jpg` là ảnh hiện khi chia sẻ link nên để JPG.
 - `timmo.com.vn/*` còn lại là app quản lý. Thêm tệp ở đường dẫn mới thì phải thêm `routes` trong `wrangler.jsonc` rồi chạy tay `npx wrangler triggers deploy --config wrangler.jsonc` **trước khi** push: GitHub Actions hiện đưa được bản mới lên nhưng báo lỗi ở bước gắn đường dẫn.
