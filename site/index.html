@@ -110,23 +110,6 @@
   <p class="note w">Ví dụ một tiệm 3 thợ.</p>
 </section>
 
-<section class="box two tim">
-  <div class="say">
-    <h2><span>Cộng sổ mỗi tối,</span>
-      <span>tính lương mỗi tháng,</span>
-      <span><mark class="lo">một năm mất</mark></span>
-      <output class="hit big" id="cost" for="mins hrs"></output></h2>
-    <p class="sub" id="worth"></p>
-  </div>
-  <img class="snap" src="anh/tay-tho.webp?2" width="1100" height="825" loading="lazy" alt="Tay thợ đang mài móng cho khách dưới đèn bàn">
-  <div class="slip pad">
-    <label class="pull" for="mins"><span>Mỗi tối <b id="mval"></b></span><input id="mins" type="range" min="0" max="90" step="5" value="45"></label>
-    <label class="pull" for="hrs"><span>Tính lương cuối tháng <b id="hval"></b></span><input id="hrs" type="range" min="0" max="12" step="1" value="4"></label>
-    <div class="cot mat" id="cot"></div>
-    <p class="note">Kéo thử theo tiệm bạn. Tính 26 ngày mở cửa một tháng, mỗi khách làm 1 giờ, 45đ.</p>
-  </div>
-</section>
-
 <section class="box two" id="luong">
   <div class="say">
     <h2><span>Voucher, giảm giá, bán dũa,</span>
@@ -283,15 +266,6 @@ reckon(calm);
 let own1=false;$('run').onclick=()=>{own1=true;reckon(!sure)};
 /* Đọc hết dãy mà chưa bấm thì Timmo tự tính một lần */
 if(!calm&&'IntersectionObserver' in window){let t;new IntersectionObserver(([e],o)=>{clearTimeout(t);if(own1)return o.disconnect();if(e.isIntersecting)t=setTimeout(()=>{if(!own1&&!sure)reckon(true);o.disconnect()},2200)},{threshold:1}).observe($('run'))}
-
-/* Mất bao nhiêu giờ cộng sổ, tính 26 ngày mở cửa một tháng, mỗi giờ một khách 45đ */
-const veCot=cot('cot',640,n=>n+' giờ');
-function lost(){
-  const m=+$('mins').value,h=+$('hrs').value,y=Math.round(m*26*12/60+h*12);
-  veCot(m*26/60+h);$('mval').textContent=m+' phút';$('hval').textContent=h+' giờ';fill($('mins'));fill($('hrs'));
-  $('cost').textContent=y+' giờ.';$('worth').innerHTML=y?`Ngần ấy giờ làm được ${y}\u00a0khách, khoảng <b>${dong(y*45)}</b>.`:'Bạn giỏi hơn đa số chủ tiệm rồi.';
-}
-$('mins').oninput=$('hrs').oninput=lost;lost();
 
 /* An toàn: ai xem được gì */
 const no='Không hiện', see=[['Bạn',[['Doanh thu tiệm','247,60đ'],['Lương của Lan','44,35đ'],['Lương của Mai','36,80đ']]],['Thợ Lan',[['Doanh thu tiệm',no],['Lương của Lan','44,35đ'],['Lương của Mai',no]]],['Khách',[['Doanh thu tiệm',no],['Tên khách khác',no],['Giờ còn trống','11:00, 13:30']]],['Tiệm khác',[['Doanh thu tiệm',no],['Lương của thợ',no],['Lịch của tiệm bạn',no]]]];

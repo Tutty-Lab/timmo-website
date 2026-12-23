@@ -3,20 +3,6 @@ const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motio
 const dong=n=>{n=Math.round(n*100)/100;return n.toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0})+'đ'};
 const fill=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
 
-/* Biểu đồ 12 cột cộng dồn từ tháng 1 tới tháng 12. Rê, chạm hoặc bấm mũi tên để đọc từng tháng.
-   max là mức cao nhất thanh kéo cho phép: trục nhảy theo 1/4, 1/2, trọn mức đó nên kéo là thấy cột cao lên. */
-function cot(id,max,chu){
-  const box=$(id);let v=[],k=11;
-  box.innerHTML='<p class="doc"><b></b><span></span></p><div class="luoi" tabindex="0" role="img"><span></span><span></span><div class="hang">'+'<i></i>'.repeat(12)+'</div></div><p class="thang"><span>Tháng 1</span><span>Tháng 6</span><span>Tháng 12</span></p>';
-  const [b,s]=box.querySelector('.doc').children,l=box.querySelector('.luoi'),h=[...box.querySelectorAll('i')];
-  const doc=i=>{k=Math.min(11,Math.max(0,i));b.textContent=chu(v[k]);s.textContent=`cộng dồn sau ${k+1} tháng`;h.forEach((x,j)=>x.classList.toggle('on',j===k))};
-  const o=e=>{const r=box.querySelector('.hang').getBoundingClientRect();doc(Math.floor((e.clientX-r.left)/r.width*12))};
-  l.onpointermove=l.onpointerdown=o;l.onpointerleave=()=>doc(11);
-  l.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();doc(k+d)}};
-  return mot=>{v=h.map((_,i)=>Math.round(mot*(i+1)));const top=[max/4,max/2,max].find(x=>x>=v[11])||max;h.forEach((x,i)=>x.style.height=v[i]/top*100+'%');
-    [...l.children].slice(0,2).forEach((x,i)=>x.textContent=chu(Math.round(i?top/2:top)));l.setAttribute('aria-label','Cộng dồn từng tháng: '+v.map((n,i)=>`tháng ${i+1} ${chu(n)}`).join(', '));doc(11)};
-}
-
 /* Video mở ngay trên trang: nút có data-phim="mã" */
 function moPhim(ma,ten){
   let d=$('phimto');
