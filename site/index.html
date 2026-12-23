@@ -143,16 +143,8 @@
     <li><img src="anh/bc5-voucher.webp" width="780" height="940" loading="lazy" alt="Phiếu 7316 của Mia Schulz: bán 100đ, đã dùng 62,4đ, còn 37,6đ, kèm lịch sử từng lần dùng"><b>Phiếu này còn bao nhiêu?</b><p>Khách mua 100đ, dùng 2 lần, còn 37,6đ. Hôm nào làm gì, thợ nào làm, mở ra là có.</p></li>
     <li><img src="anh/bc5-giam-gia.webp" width="780" height="940" loading="lazy" alt="Chốt sổ: giảm giá 15đ, chủ chịu 50%, Lan bị trừ 4,27đ, Mai bị trừ 3,23đ"><b>Bớt cho khách, ai chịu?</b><p>Hôm nay bớt 15đ. Bạn chọn chủ chịu 50%, app tự trừ Lan 4,27đ, Mai 3,23đ.</p></li>
   </ol>
-  <div class="them">
-    <h3>Ngày nào đông, giờ nào vắng cũng có</h3>
-    <p class="sub">Bấm từng mục để xem thử. Đây là số ví dụ.</p>
-  </div>
-  <div class="slip bd">
-    <div class="seg" id="ve" role="group" aria-label="Chọn biểu đồ"></div>
-    <div id="hinh"></div>
-  </div>
   <div class="vd may">
-    <h3>Mấy màn hình khác trong app</h3>
+    <h3 class="to"><b>Tự động hoá 100%.</b>Tất cả chỉ trong một chiếc điện thoại</h3>
     <div class="the bon">
       <figure><img src="anh/man3-lich.webp" width="780" height="1360" loading="lazy" alt="Màn Lịch ngày: mỗi thợ một cột, mỗi khách một ô màu"><figcaption><b>Lịch ngày</b>Thợ nào đang làm, giờ nào trống</figcaption></figure>
       <figure><img src="anh/man3-chot.webp" width="780" height="1360" loading="lazy" alt="Màn Chốt sổ: doanh thu, giảm giá, tổng lương, chủ nhận"><figcaption><b>Chốt sổ</b>Chủ nhận bao nhiêu, tính sẵn</figcaption></figure>
@@ -279,24 +271,6 @@ v.onplay=v.onpause=nhan;
 nut.onclick=()=>{nghe=true;v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});nhan()};
 $('kenh').onclick=e=>{const b=e.target.closest('button');if(b)chon([...$('kenh').children].indexOf(b))};chon(0);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{thay=e.isIntersecting;if(!thay)v.pause();else if(!tk&&!nghe&&!v.hidden)v.play().catch(nhan)},{threshold:.4}).observe(v);
-}
-
-/* Bốn biểu đồ giống màn Báo cáo trong app. Cùng một tháng ví dụ: tiền vào 6.187,25đ */
-{
-const thu=[['Lương thợ',2486.7,'l'],['Chi tiêu',673.48,'c'],['Bạn còn',3027.07,'b']],vao=thu.reduce((n,x)=>n+x[1],0),pt=n=>Math.round(n/vao*100)+'%';
-const ngay=[['T2',203.75],['T3',191.4],['T4',146.2],['T5',217.85],['T6',298.6],['T7',371.15]],tho=[['Lan',1793.45,1],['Bạn',1688.2,4],['Mai',1497.6,2],['Hoa',1194.4,3]];
-const gio=[10,11,12,13,14,15,16,17,18],khach=[[0,0,1,1,1,1,1,1,0],[0,1,0,1,1,1,1,0,0],[0,0,0,1,1,0,1,0,0],[0,1,0,1,1,1,1,1,0],[1,1,1,1,2,1,2,1,1],[1,1,2,3,3,3,2,2,1]],thu7=['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const ngang=(ds,max,cls)=>`<ul class="ngang">${ds.map(([a,n,k])=>`<li class="${cls(a,n)}"><span>${k?`<i class="av c${k}">${a[0]}</i>`:''}${a}</span><u><i style="width:${n/max*100}%"></i></u><b>${dong(n)}</b></li>`).join('')}</ul>`;
-const ve={
- 'Tiền':()=>`<p class="who">Tháng này tiền đi đâu?</p><p class="phu">Trên tổng tiền vào ${dong(vao)}</p><div class="khuc" role="img" aria-label="${thu.map(x=>x[0]+' '+pt(x[1])).join(', ')}">${thu.map(x=>`<i class="${x[2]}" style="flex:${x[1]}">${pt(x[1])}</i>`).join('')}</div><ul class="rows">${thu.map(x=>`<li><span><i class="o ${x[2]}"></i>${x[0]}</span><b class="n">${dong(x[1])}</b></li>`).join('')}</ul><p class="ket">Thu 100 đồng, bạn còn <b>49 đồng</b>.</p>`,
- 'Ngày':()=>`<p class="who">Ngày nào đông, ngày nào vắng?</p><p class="phu">Doanh thu trung bình mỗi ngày</p>${ngang(ngay,371.15,(a,n)=>n===371.15?'cao':n===146.2?'thap':'')}<p class="ket"><b>Thứ Tư</b> vắng nhất, cho thợ nghỉ hôm đó là hợp.</p>`,
- 'Giờ':()=>`<p class="who">Giờ nào kín khách?</p><p class="phu" id="oday" aria-live="polite"></p><div class="nhiet" id="nhiet" tabindex="0" role="img" aria-label="Số khách theo thứ và giờ. Đông nhất Thứ Bảy 13 tới 15 giờ, 3 khách mỗi giờ. Vắng nhất sáng Thứ Tư.">${khach.map((r,i)=>`<em>T${i+2}</em>`+r.map((n,j)=>`<i class="m${[0,1,3,5][n]}" data-t="${thu7[i]}, ${gio[j]} giờ: ${n} khách"></i>`).join('')).join('')}<em></em>${gio.map(g=>`<em>${g}</em>`).join('')}</div><p class="thuoc">Vắng <i class="m0"></i><i class="m1"></i><i class="m3"></i><i class="m5"></i> Đông</p><p class="ket"><b>Chiều Thứ Bảy</b> kín nhất, hôm đó xếp đủ thợ.</p>`,
- 'Thợ':()=>`<p class="who">Ai làm ra bao nhiêu?</p><p class="phu">Doanh thu trong tháng, tính cả bạn</p>${ngang(tho,1793.45,()=>'')}<p class="ket"><b>Lan</b> làm nhiều nhất, ${pt(1793.45)} doanh thu của tiệm.</p>`};
-const ten=Object.keys(ve);
-function mo(i){$('ve').innerHTML=ten.map((x,j)=>`<button type="button" aria-pressed="${j===i}">${x}</button>`).join('');$('hinh').innerHTML=ve[ten[i]]();
-  const h=$('nhiet');if(!h)return;const o=[...h.querySelectorAll('i')];let k=49;const doc=n=>{k=Math.min(53,Math.max(0,n));o.forEach((x,j)=>x.classList.toggle('on',j===k));$('oday').textContent=o[k].dataset.t};doc(k);
-  h.onpointermove=h.onpointerdown=e=>{const n=o.indexOf(document.elementFromPoint(e.clientX,e.clientY));if(n>=0)doc(n)};h.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(d){e.preventDefault();doc(k+d)}}}
-$('ve').onclick=e=>{const b=e.target.closest('button');if(b)mo([...$('ve').children].indexOf(b))};mo(0);
 }
 
 batDau();
