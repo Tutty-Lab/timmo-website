@@ -19,7 +19,7 @@
 <body class="home sub1 over">
 <header class="top"><div class="in">
   <a class="logo" href="/">timmo</a>
-  <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html" class="on" aria-current="page">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="huong-dan.html">Hướng dẫn</a></nav>
+  <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html" class="on" aria-current="page">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a></nav>
   <div class="act"><a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a><a class="btn" href="#thu">Thử 1 tháng miễn phí</a></div>
 </div></header>
 
@@ -33,7 +33,7 @@
       <span class="hit">Là đang mất khách.</span></h1>
     <p class="sub">Timmo mở cho tiệm một trang đặt lịch. Thêm khách tự đặt, <b>thêm doanh thu</b>.</p>
     <div class="cta" id="cta"><a class="btn" href="#thu">Thử 1 tháng miễn phí</a><a class="btn s" href="tel:+84387803007">Gọi hỏi</a></div>
-    <a class="xem" href="huong-dan.html#b33"><span>Xem khách đặt qua mạng</span><time>0:51</time></a>
+    <button type="button" class="xem" data-phim="b33"><span>Xem khách đặt qua mạng</span><time>0:51</time></button>
   </div>
 </section>
 
@@ -58,7 +58,6 @@
       <span>Nghe thì lem sơn,</span>
       <span>bỏ qua thì <mark>mất khách</mark>.</span>
       <span class="hit">Để khách tự đặt.</span></h2>
-    <a class="xem" href="huong-dan.html#b14"><span>Xem app tự xếp thợ</span><time>1:02</time></a>
   </div>
   <img class="snap" src="anh/den-ban.webp?2" width="1000" height="840" loading="lazy" alt="Tay thợ đang mài móng cho khách dưới đèn bàn">
   <div class="vd may cao">
@@ -85,7 +84,6 @@
       <span>Xếp được <mark id="xnum"></mark> thôi,</span>
       <output class="hit big" id="xsum" for="xep"></output></h2>
     <p class="sub">doanh thu thêm mỗi tháng. Họ là <b>khách thật, đang muốn tới</b>, bạn đừng để họ sang tiệm khác.</p>
-    <a class="xem" href="huong-dan.html#b24"><span>Xem khách gửi yêu cầu khi kín lịch</span><time>0:50</time></a>
   </div>
   <div class="slip pad">
     <p class="who so">Lịch yêu cầu tháng qua<b>38</b></p>
@@ -104,7 +102,6 @@
       <span>Gạch sổ, nhắn từng khách,</span>
       <span>rồi <mark>ngồi chờ trả lời</mark>.</span>
       <span class="hit">App tự đổi thợ.</span></h2>
-    <a class="xem" href="huong-dan.html#b16"><span>Xem thợ nghỉ, lịch đi đâu</span><time>0:47</time></a>
   </div>
   <div class="slip">
     <p class="who"><i class="av c1">L</i>Khách của Lan hôm nay</p>
@@ -121,7 +118,6 @@
       <span>Mỗi tuần vài người thôi,</span>
       <span><mark>một năm mất</mark></span>
       <output class="hit big" id="gone" for="noshow"></output></h2>
-    <a class="xem" href="huong-dan.html#b30"><span>Xem chặn khách hay bỏ hẹn</span><time>0:35</time></a>
   </div>
   <img class="snap" src="anh/vd-ghe.webp?2" width="480" height="600" loading="lazy" alt="Dãy ghế làm chân đang trống">
   <div class="slip pad">
@@ -141,7 +137,6 @@
       <span>khách <mark>mới rảnh để đặt</mark>.</span>
       <span>Gọi thì <mark class="lo">không ai nghe</mark>.</span>
       <span class="hit">Vẫn đặt được.</span></h2>
-    <a class="xem" href="huong-dan.html#b31"><span>Xem lịch mới báo về máy</span><time>0:31</time></a>
   </div>
   <div class="chat" id="chat"></div>
   <ul class="duo">
@@ -158,7 +153,6 @@
       <span>Muốn dọn <mark>có được không</mark>?</span>
       <span class="hit">Bạn xoá được lịch.</span></h2>
     <p class="sub">Một tuần, một tháng hay tất cả lịch đã qua. Xoá là xoá hẳn.</p>
-    <a class="xem" href="huong-dan.html#b36"><span>Xem cách xoá lịch cũ</span><time>0:33</time></a>
   </div>
   <div class="slip">
     <p class="who">Lịch đã qua</p>
@@ -180,9 +174,9 @@
       <span class="hit">Khác chỗ nào?</span></h2>
   </div>
   <div class="faq">
-    <details open><summary>“Khách tôi toàn gọi điện quen rồi”</summary><p>Cứ để khách gọi. Bạn ghi hộ vào cùng một lịch, trùng giờ là app báo. Ai thích tự đặt thì tự đặt. <a href="huong-dan.html#b20">Xem cách đặt hộ</a>.</p></details>
-    <details><summary>“Tôi không có trang web”</summary><p>Không cần. Mỗi tiệm có một đường dẫn đặt lịch riêng. Bạn dán lên Google, Instagram hay gửi khách qua WhatsApp đều được. <a href="huong-dan.html#b02">Xem đường dẫn nằm ở đâu</a>.</p></details>
-    <details><summary>“Khách đặt lung tung thì sao?”</summary><p>Khách chỉ chọn được giờ còn trống. Giờ mở cửa, ngày nghỉ, thợ nào làm dịch vụ nào đều do bạn cài. <a href="huong-dan.html#b03">Xem quy tắc đặt lịch</a>.</p></details>
+    <details open><summary>“Khách tôi toàn gọi điện quen rồi”</summary><p>Cứ để khách gọi. Bạn ghi hộ vào cùng một lịch, trùng giờ là app báo. Ai thích tự đặt thì tự đặt.</p></details>
+    <details><summary>“Tôi không có trang web”</summary><p>Không cần. Mỗi tiệm có một đường dẫn đặt lịch riêng. Bạn dán lên Google, Instagram hay gửi khách qua WhatsApp đều được.</p></details>
+    <details><summary>“Khách đặt lung tung thì sao?”</summary><p>Khách chỉ chọn được giờ còn trống. Giờ mở cửa, ngày nghỉ, thợ nào làm dịch vụ nào đều do bạn cài.</p></details>
     <details><summary>“Khách bận, muốn đổi giờ thì sao?”</summary><p>Khách tự đổi hoặc tự huỷ trong máy mình, trong hạn bạn cho phép. Bạn thấy ngay trên lịch.</p></details>
     <details><summary>“Khách có thấy doanh thu của tiệm không?”</summary><p>Không. Khách chỉ thấy dịch vụ, giá, tên thợ và giờ còn trống.</p></details>
   </div>
@@ -208,7 +202,7 @@
 
 <footer><div class="in">
   <a class="logo" href="/">timmo</a>
-  <nav aria-label="Cuối trang"><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="huong-dan.html">Hướng dẫn</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="privacy.html">Chính sách quyền riêng tư</a></nav>
+  <nav aria-label="Cuối trang"><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="privacy.html">Chính sách quyền riêng tư</a></nav>
   <p>Công ty TNHH TuttyLab, mã số thuế 0319610602<br>Tầng 3, VietPhone Building, 320 Lê Quang Định, phường Bình Lợi Trung, TP. Hồ Chí Minh</p>
   <p>Tên khách, tên thợ và số tiền trên trang là ví dụ.</p>
 </div></footer>

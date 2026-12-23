@@ -17,15 +17,14 @@ function cot(id,max,chu){
     [...l.children].slice(0,2).forEach((x,i)=>x.textContent=chu(Math.round(i?top/2:top)));l.setAttribute('aria-label','Cộng dồn từng tháng: '+v.map((n,i)=>`tháng ${i+1} ${chu(n)}`).join(', '));doc(11)};
 }
 
-/* Video chạy ngay trên trang: mọi đường dẫn tới huong-dan.html#mã mở tại chỗ. Bấm giữ hay mở thẻ mới vẫn sang trang Hướng dẫn. */
+/* Video mở ngay trên trang: nút có data-phim="mã" */
 function moPhim(ma,ten){
   let d=$('phimto');
-  if(!d){d=document.createElement('dialog');d.id='phimto';d.innerHTML='<div class="dh"><b></b><button type="button">Đóng</button></div><video controls playsinline preload="metadata"></video><div class="df"><a href="huong-dan.html">Xem cả 67 video</a><a href="#thu">Thử 1 tháng miễn phí</a></div>';document.body.append(d);
+  if(!d){d=document.createElement('dialog');d.id='phimto';d.innerHTML='<div class="dh"><b></b><button type="button">Đóng</button></div><video controls playsinline preload="metadata"></video><div class="df"><a href="#thu">Thử 1 tháng miễn phí</a></div>';document.body.append(d);
     d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d||e.target.closest('a[href="#thu"]'))d.close()};d.onclose=()=>{const v=d.querySelector('video');v.pause();v.removeAttribute('src');v.load()}}
   document.querySelectorAll('video').forEach(v=>v.pause());const v=d.querySelector('video');d.querySelector('b').textContent=ten;v.poster=`bia/${ma}.webp`;v.src=`video/${ma}.mp4`;d.showModal();v.play().catch(()=>{});
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="huong-dan.html#"]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||!window.HTMLDialogElement)return;
-  e.preventDefault();moPhim(a.hash.slice(1),(a.querySelector('b,span:not(.im)')||a).textContent)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-phim]');if(b)moPhim(b.dataset.phim,b.querySelector('span').textContent)});
 
 function batDau(){
 /* Kéo tới đâu chữ sáng tới đó */

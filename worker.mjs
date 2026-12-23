@@ -39,6 +39,8 @@ export default {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
+    // Trang Hướng dẫn đã bỏ: đường dẫn cũ đưa về trang chính.
+    if (url.pathname === "/huong-dan.html") return Response.redirect(`${url.origin}/`, 302);
     const found = await env.ASSETS.fetch(request);
     if (found.status !== 404) return found;
     // Lúc đang đổi bản, trang mới có thể gọi ảnh chưa có: đừng để máy khách nhớ lỗi 404 suốt 30 ngày.
