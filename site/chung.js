@@ -35,8 +35,8 @@ let tick=0;const mark=()=>{tick=0;document.body.classList.toggle('run',scrollY>8
 addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(mark)},{passive:true});mark();
 
 /* Gửi số cho Timmo: cùng địa chỉ trang này, máy chủ lưu lại (worker.mjs) */
-$('ask').onsubmit=async e=>{
-  e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),say=t=>$('asked').textContent=t;if(b.disabled)return;
+document.querySelectorAll('form.ask').forEach(f=>f.onsubmit=async e=>{
+  e.preventDefault();const b=f.querySelector('button'),say=t=>f.nextElementSibling.textContent=t;if(b.disabled)return;
   b.disabled=true;say('Đang gửi…');
   try{
     const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),product:f.dataset.product||'Thử 1 tháng'}),signal:AbortSignal.timeout(12000)}), d=await r.json().catch(()=>({}));
@@ -44,5 +44,5 @@ $('ask').onsubmit=async e=>{
     else say(r.status===400?'Số điện thoại chưa đúng, bạn xem lại giúp.':r.status===429?'Bạn gửi hơi nhiều lần. Đợi một phút rồi gửi lại nhé.':'Chưa gửi được. Bạn gọi giúp +84 387 803 007 nhé.');
   }catch{say('Chưa gửi được. Bạn gọi giúp +84 387 803 007 nhé.')}
   b.disabled=false;
-};
+});
 }
