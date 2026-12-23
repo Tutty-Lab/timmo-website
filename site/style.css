@@ -197,4 +197,6 @@ dialog{border:0;padding:0;width:min(440px,100vw);max-width:none;max-height:100dv
 .the.quay{display:flex}.the.quay>div{flex:0 0 min(78vw,320px)}.quay video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#dfe8fb}
 @media(min-width:900px){.the.quay>div{flex-basis:330px}}
 .loi p+p{margin-top:12px;line-height:1.5}
-@media(min-width:900px){.the.ba{grid-template-columns:repeat(3,minmax(0,270px));justify-content:space-between}.loi{padding:24px 26px}}
+@media(min-width:900px){.home .buoc{grid-column:1/3;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}.loi{padding:24px 26px}}
+.buoc{display:grid;gap:30px;margin:32px 0 0;padding:0;list-style:none}.buoc img{display:block;width:100%;height:auto;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #ecdcd2,0 20px 36px -24px #7a3b1a59}
+.buoc b{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.buoc i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-style:normal;letter-spacing:0}.buoc p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--mute);text-wrap:pretty}
