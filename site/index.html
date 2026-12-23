@@ -126,16 +126,6 @@
     <button type="button" class="btn" id="run"></button>
   </div>
   <p class="note w">Số ví dụ của một thợ làm bán thời gian, không phải lương của ai. Tỷ lệ và cách chia do tiệm bạn cài. Thợ nào chỉ thấy lương của thợ đó.</p>
-  <div class="vd">
-    <h3>Chuyện nhỏ mỗi ngày, tính sao cho đúng?</h3>
-    <div class="the quay" id="quay" tabindex="0" role="group" aria-label="Năm video ví dụ">
-      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h02.webp" src="video/h02.mp4" aria-label="Video: Hai thợ, một khách"></video><button type="button" class="tieng" aria-label="Xem video: Hai thợ, một khách">Xem video</button></span><b>Hai thợ, một khách</b><p>Châu đắp gel, Linda vẽ hoa. Bấm chọn tỷ lệ, app tự tách.</p><p class="ra">Phần của Linda<strong>30%</strong></p></div>
-      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h03.webp" src="video/h03.mp4" aria-label="Video: Khách mua dũa"></video><button type="button" class="tieng" aria-label="Xem video: Khách mua dũa">Xem video</button></span><b>Khách mua dũa</b><p>Tiền móng thì chia cho thợ. Dũa là hàng của tiệm, app để riêng.</p><p class="ra">Tiền dũa<strong>Của tiệm</strong></p></div>
-      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h04.webp" src="video/h04.mp4" aria-label="Video: Bớt tiền cho khách"></video><button type="button" class="tieng" aria-label="Xem video: Bớt tiền cho khách">Xem video</button></span><b>Bớt tiền cho khách</b><p>Thợ nhập giảm giá lúc ghi khách. Thợ và tiệm mỗi bên chịu một nửa.</p><p class="ra">Châu chịu<strong>Một nửa</strong></p></div>
-      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h05.webp" src="video/h05.mp4" aria-label="Video: Khách đưa voucher"></video><button type="button" class="tieng" aria-label="Xem video: Khách đưa voucher">Xem video</button></span><b>Khách đưa voucher</b><p>Gõ 4 số trên phiếu là app tự trừ, còn bao nhiêu thấy liền.</p><p class="ra">Lần sau<strong>Dùng tiếp</strong></p></div>
-      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h26.webp" src="video/h26.mp4" aria-label="Video: Thợ nghỉ một ngày"></video><button type="button" class="tieng" aria-label="Xem video: Thợ nghỉ một ngày">Xem video</button></span><b>Thợ nghỉ một ngày</b><p>Tina lương cứng, nghỉ 9 giờ trên 235 giờ mở cửa của tháng.</p><p class="ra">App tự trừ<strong>9 giờ</strong></p></div>
-    </div>
-  </div>
 </section>
 
 <section class="box two troi" id="thu-chi">
@@ -151,7 +141,7 @@
   <ol class="buoc">
     <li><img src="anh/bc3-chi-tieu.webp" width="780" height="700" loading="lazy" alt="Chi tiêu theo khoản: mua đồ nghề 288,25đ, marketing 184,99đ, điện nước 121,64đ, cà phê nước 78,60đ"><b>Tiền mua đồ, tiền marketing</b><p>Ghi tên khoản chi, app cộng lại theo từng khoản.</p></li>
     <li><img src="anh/bc3-voucher.webp" width="780" height="700" loading="lazy" alt="Voucher theo ngày: bán 285đ, khách dùng 152,90đ"><b>Tiền voucher</b><p>Bán được bao nhiêu, khách đã dùng bao nhiêu.</p></li>
-    <li><img src="anh/bc3-ban-kem.webp" width="780" height="700" loading="lazy" alt="Bán kèm: dầu dưỡng móng, kem dưỡng tay, sơn mang về, dũa móng"><b>Tiền bán thêm</b><p>Món nào bán chạy, được bao nhiêu tiền.</p></li>
+    <li><img src="anh/bc4-giam-gia.webp" width="780" height="700" loading="lazy" alt="Cách chia giảm giá: theo thợ làm, hoặc chia đều theo doanh thu"><b>Cách chia giảm giá</b><p>Bớt tiền cho khách thì ai chịu? Bạn chọn một lần, app tự chia.</p></li>
   </ol>
   <div class="them">
     <h3>Ngày nào đông, giờ nào vắng cũng có</h3>
@@ -292,20 +282,6 @@ v.onplay=v.onpause=nhan;
 nut.onclick=()=>{nghe=true;v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});nhan()};
 $('kenh').onclick=e=>{const b=e.target.closest('button');if(b)chon([...$('kenh').children].indexOf(b))};chon(0);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{thay=e.isIntersecting;if(!thay)v.pause();else if(!tk&&!nghe&&!v.hidden)v.play().catch(nhan)},{threshold:.4}).observe(v);
-}
-
-/* Năm video ví dụ chạy ngay trong thẻ: từng cái một, không tiếng. Bấm vào thì nghe từ đầu, cái khác dừng */
-{
-const vs=[...document.querySelectorAll('#quay video')],hien=new Set,im=calm||navigator.connection?.saveData;let nghe=null;
-const nut=v=>v.nextElementSibling,nhan=()=>vs.forEach(v=>{nut(v).hidden=v===nghe;nut(v).textContent=v.paused?'Xem video':'Bật tiếng'});
-const chay=v=>{vs.forEach(x=>x!==v&&x.pause());v?.play().catch(nhan)};
-const tuDong=()=>{if(im||nghe)return;const dang=vs.find(v=>!v.paused&&hien.has(v));if(!dang)chay(vs.find(v=>hien.has(v)))};
-const thoi=()=>{if(nghe){nghe.pause();nghe.controls=false;nghe.muted=true;nghe=null}};
-vs.forEach((v,i)=>{v.onplay=v.onpause=nhan;
-  v.onended=()=>{if(v===nghe)return;for(let k=1;k<=vs.length;k++){const x=vs[(i+k)%vs.length];if(hien.has(x)){x.currentTime=0;return chay(x)}}};
-  nut(v).onclick=()=>{thoi();$('phim').pause();nghe=v;v.muted=false;v.controls=true;v.currentTime=0;chay(v);nhan()}});
-if('IntersectionObserver' in window){const o=new IntersectionObserver(l=>{l.forEach(e=>{if(e.isIntersecting)hien.add(e.target);else{hien.delete(e.target);if(e.target===nghe)thoi();else e.target.pause()}});tuDong();nhan()},{threshold:.6});vs.forEach(v=>o.observe(v))}
-nhan();
 }
 
 /* Bốn biểu đồ giống màn Báo cáo trong app. Cùng một tháng ví dụ: tiền vào 6.187,25đ */
