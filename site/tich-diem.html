@@ -72,7 +72,7 @@
   <div class="slip pad">
     <label class="pull" for="back"><span>Mỗi tháng thêm <b id="bval"></b></span><input id="back" type="range" min="5" max="60" step="5" value="20"></label>
     <div class="cot" id="cot"></div>
-    <p class="note">Kéo thử theo tiệm bạn. Tính mỗi khách quay lại một lần, làm 45&nbsp;€.</p>
+    <p class="note">Kéo thử theo tiệm bạn. Tính mỗi khách quay lại một lần, làm 450.000đ.</p>
   </div>
 </section>
 
@@ -86,7 +86,7 @@
   <div class="slip pad">
     <label class="pull" for="need"><span>Khách tới đủ <b id="needv"></b></span><input id="need" type="range" min="3" max="20" step="1" value="8"></label>
     <label class="pull" for="gift"><span>Tiệm tặng <b id="giftv"></b></span><input id="gift" type="range" min="5" max="45" step="5" value="10"></label>
-    <ul class="rows"><li><span>Lúc đó khách đã làm<small>mỗi lần 45&nbsp;€</small></span><b class="n" id="spent"></b></li></ul>
+    <ul class="rows"><li><span>Lúc đó khách đã làm<small>mỗi lần 450.000đ</small></span><b class="n" id="spent"></b></li></ul>
     <p class="total"><span>Quà bằng</span><strong id="share" aria-live="polite"></strong></p>
     <div class="khuc do" id="phan" role="img"><i class="c"></i><i class="b"></i></div>
     <p class="note">số tiền khách đã làm ở tiệm.</p>
@@ -143,13 +143,13 @@
 <script>
 {
 const FULL=8;let got=6;
-function stamp(){$('dots').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<got?'on':''}"></i>`).join('');$('cnum').textContent=`${got}/${FULL} lần`;$('csay').textContent=got<FULL?`Còn ${FULL-got} lần là được 10 €`:'Đủ rồi, tặng khách 10 €';$('cadd').textContent=got<FULL?'Thêm 1 lần':'Dùng quà'}
+function stamp(){$('dots').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<got?'on':''}"></i>`).join('');$('cnum').textContent=`${got}/${FULL} lần`;$('csay').textContent=got<FULL?`Còn ${FULL-got} lần là được 100.000đ`:'Đủ rồi, tặng khách 100.000đ';$('cadd').textContent=got<FULL?'Thêm 1 lần':'Dùng quà'}
 $('cadd').onclick=()=>{got=got<FULL?got+1:0;stamp()};stamp();
-const veCot=cot('cot',32400,eur);
-function back(){const n=+$('back').value;veCot(n*45);$('bval').textContent=n+' khách quay lại';$('bsum').textContent='+'+eur(n*45);fill($('back'))}
+const veCot=cot('cot',324e6,trieu);
+function back(){const n=+$('back').value;veCot(n*45e4);$('bval').textContent=n+' khách quay lại';$('bsum').textContent='+'+trieu(n*45e4);fill($('back'))}
 $('back').oninput=back;back();
 /* Quà bằng bao nhiêu phần trăm tiền khách đã làm */
-function gift(){const n=+$('need').value,g=+$('gift').value;$('needv').textContent=n+' lần';$('giftv').textContent=eur(g);$('spent').textContent=eur(n*45);$('share').textContent=(g/(n*45)*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';$('phan').firstChild.style.flex=g;$('phan').lastChild.style.flex=n*45-g;$('phan').setAttribute('aria-label',`Quà ${eur(g)} trên ${eur(n*45)}`);fill($('need'));fill($('gift'))}
+function gift(){const n=+$('need').value,g=+$('gift').value*1e4;$('needv').textContent=n+' lần';$('giftv').textContent=dong(g);$('spent').textContent=dong(n*45e4);$('share').textContent=(g/(n*45e4)*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';$('phan').firstChild.style.flex=g/1e4;$('phan').lastChild.style.flex=n*45-g/1e4;$('phan').setAttribute('aria-label',`Quà ${dong(g)} trên ${dong(n*45e4)}`);fill($('need'));fill($('gift'))}
 $('need').oninput=$('gift').oninput=gift;gift();
 
 batDau();
