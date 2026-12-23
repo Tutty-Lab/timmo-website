@@ -154,12 +154,12 @@
   <p class="note w">Số ví dụ của một thợ làm bán thời gian, không phải lương của ai. Tỷ lệ và cách chia do tiệm bạn cài. Thợ nào chỉ thấy lương của thợ đó.</p>
   <div class="vd">
     <h3>Chuyện nhỏ mỗi ngày, tính sao cho đúng?</h3>
-    <div class="the">
-      <div><span class="im"><img src="anh/vd-chung.webp?2" width="480" height="600" loading="lazy" alt="Hai bàn tay với bộ móng hồng đính hoa"></span><b>Hai thợ, một khách</b><p>Bộ 60&nbsp;€, Lan đắp, Mai vẽ. Chia đôi, rồi ăn chia 50%.</p><p class="ra">Mỗi người<strong>15&nbsp;€</strong></p></div>
-      <div><span class="im"><img src="anh/vd-dua.webp?2" width="480" height="600" loading="lazy" alt="Mấy cây dũa móng trên bàn trắng"></span><b>Khách mua dũa</b><p>Móng 45&nbsp;€, dũa 3&nbsp;€. Dũa là tiền của tiệm, không chia.</p><p class="ra">Lan được<strong>22,50&nbsp;€</strong></p></div>
-      <div><span class="im"><img src="anh/vd-giam.webp?2" width="480" height="600" loading="lazy" alt="Bàn tay với bộ móng đỏ"></span><b>Bớt cho khách 5 €</b><p>Bộ 45&nbsp;€, thu 40&nbsp;€. Thợ và tiệm mỗi bên chịu một nửa.</p><p class="ra">Lan chịu<strong>2,50&nbsp;€</strong></p></div>
-      <div><span class="im"><img src="anh/vd-voucher.webp?2" width="480" height="600" loading="lazy" alt="Hai bàn tay với móng vẽ hoa xanh và lát chanh vàng"></span><b>Khách đưa voucher</b><p>Voucher 50&nbsp;€, làm hết 38&nbsp;€. Lan vẫn được chia như thường.</p><p class="ra">Voucher còn<strong>12&nbsp;€</strong></p></div>
-      <div><span class="im"><img src="anh/vd-ghe.webp?2" width="480" height="600" loading="lazy" alt="Dãy ghế làm chân đang trống"></span><b>Thợ nghỉ 2 ngày</b><p>Đảm bảo 1.300&nbsp;€, tháng mở cửa 26 ngày, nghỉ mất 2.</p><p class="ra">Đảm bảo còn<strong>1.200&nbsp;€</strong></p></div>
+    <div class="the quay" id="quay" tabindex="0" role="group" aria-label="Năm video ví dụ">
+      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h02.webp" src="video/h02.mp4" aria-label="Video: Hai thợ, một khách"></video><button type="button" class="tieng" aria-label="Xem video: Hai thợ, một khách">Xem video</button></span><b>Hai thợ, một khách</b><p>Bộ 50&nbsp;€. Châu đắp 70%, Linda vẽ hoa 30%, app tự tách.</p><p class="ra">Phần của Linda<strong>15&nbsp;€</strong></p></div>
+      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h03.webp" src="video/h03.mp4" aria-label="Video: Khách mua dũa"></video><button type="button" class="tieng" aria-label="Xem video: Khách mua dũa">Xem video</button></span><b>Khách mua dũa</b><p>Móng 45&nbsp;€, dũa 3&nbsp;€. Dũa là tiền của tiệm, không chia. Ăn chia 50%.</p><p class="ra">Châu được<strong>22,50&nbsp;€</strong></p></div>
+      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h04.webp" src="video/h04.mp4" aria-label="Video: Bớt cho khách 5 €"></video><button type="button" class="tieng" aria-label="Xem video: Bớt cho khách 5 €">Xem video</button></span><b>Bớt cho khách 5 €</b><p>Thợ nhập giảm giá lúc ghi khách. Thợ và tiệm mỗi bên chịu một nửa.</p><p class="ra">Châu chịu<strong>2,50&nbsp;€</strong></p></div>
+      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h05.webp" src="video/h05.mp4" aria-label="Video: Khách đưa voucher"></video><button type="button" class="tieng" aria-label="Xem video: Khách đưa voucher">Xem video</button></span><b>Khách đưa voucher</b><p>Voucher 50&nbsp;€, làm hết 40&nbsp;€. Gõ 4 số trên phiếu là app tự trừ.</p><p class="ra">Voucher còn<strong>10&nbsp;€</strong></p></div>
+      <div><span class="im"><video muted playsinline preload="none" width="1080" height="1350" poster="bia/h26.webp" src="video/h26.mp4" aria-label="Video: Thợ nghỉ một ngày"></video><button type="button" class="tieng" aria-label="Xem video: Thợ nghỉ một ngày">Xem video</button></span><b>Thợ nghỉ một ngày</b><p>Tina lương cứng, nghỉ 9 giờ trên 235 giờ mở cửa của tháng.</p><p class="ra">App tự trừ<strong>61,28&nbsp;€</strong></p></div>
     </div>
   </div>
 </section>
@@ -321,6 +321,20 @@ v.onplay=v.onpause=nhan;
 nut.onclick=()=>{nghe=true;v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});nhan()};
 $('kenh').onclick=e=>{const b=e.target.closest('button');if(b)chon([...$('kenh').children].indexOf(b))};chon(0);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{thay=e.isIntersecting;if(!thay)v.pause();else if(!tk&&!nghe)v.play().catch(nhan)},{threshold:.4}).observe(v);
+}
+
+/* Năm video ví dụ chạy ngay trong thẻ: từng cái một, không tiếng. Bấm vào thì nghe từ đầu, cái khác dừng */
+{
+const vs=[...document.querySelectorAll('#quay video')],hien=new Set,im=calm||navigator.connection?.saveData;let nghe=null;
+const nut=v=>v.nextElementSibling,nhan=()=>vs.forEach(v=>{nut(v).hidden=v===nghe;nut(v).textContent=v.paused?'Xem video':'Bật tiếng'});
+const chay=v=>{vs.forEach(x=>x!==v&&x.pause());v?.play().catch(nhan)};
+const tuDong=()=>{if(im||nghe)return;const dang=vs.find(v=>!v.paused&&hien.has(v));if(!dang)chay(vs.find(v=>hien.has(v)))};
+const thoi=()=>{if(nghe){nghe.pause();nghe.controls=false;nghe.muted=true;nghe=null}};
+vs.forEach((v,i)=>{v.onplay=v.onpause=nhan;
+  v.onended=()=>{if(v===nghe)return;for(let k=1;k<=vs.length;k++){const x=vs[(i+k)%vs.length];if(hien.has(x)){x.currentTime=0;return chay(x)}}};
+  nut(v).onclick=()=>{thoi();$('phim').pause();nghe=v;v.muted=false;v.controls=true;v.currentTime=0;chay(v);nhan()}});
+if('IntersectionObserver' in window){const o=new IntersectionObserver(l=>{l.forEach(e=>{if(e.isIntersecting)hien.add(e.target);else{hien.delete(e.target);if(e.target===nghe)thoi();else e.target.pause()}});tuDong();nhan()},{threshold:.6});vs.forEach(v=>o.observe(v))}
+nhan();
 }
 
 /* Bốn biểu đồ giống màn Báo cáo trong app. Cùng một tháng ví dụ: tiền vào 6.200 € */

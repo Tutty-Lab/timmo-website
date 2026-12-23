@@ -123,7 +123,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .chu{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:13.5px}.chu span{display:flex;align-items:center;gap:7px}.chu i{width:10px}
 /* video ngay trên trang */
 .phim{margin-top:22px}.phim .seg{margin:0 0 10px;background:#dfe9fb}.man{position:relative;overflow:hidden;border-radius:20px;background:#dfe8fb;box-shadow:0 24px 48px -24px #1f4fb880}.man video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-#tieng{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 15px;border-radius:22px;background:#fff;color:var(--blue);font-weight:600;font-size:15px;box-shadow:0 6px 18px -4px #14285059}#tieng:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--blue)}.phim .note{text-align:center}
+#tieng,.tieng{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 15px;border-radius:22px;background:#fff;color:var(--blue);font-weight:600;font-size:15px;box-shadow:0 6px 18px -4px #14285059}#tieng:before,.tieng:before{content:"";border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--blue)}.phim .note{text-align:center}
 /* dãy màn hình thật */
 .may figure{flex:0 0 min(52vw,210px);margin:0;scroll-snap-align:start}.the figure img{aspect-ratio:560/976;border-radius:22px;border:1px solid #dfe5ef;background:#fff;box-shadow:0 18px 34px -22px #14285073}.may figcaption{padding:12px 4px 0;color:var(--mute);font-size:13.5px;line-height:1.4}.the figcaption b{display:block;padding:0;color:var(--ink);font-size:15.5px}.may .note{position:relative;text-align:center;margin-top:0}
 /* điện thoại nổi trên ảnh đầu trang */
@@ -193,3 +193,6 @@ dialog{border:0;padding:0;width:min(440px,100vw);max-width:none;max-height:100dv
   .guide .box:not(.head){padding:32px}.cards{margin-inline:0;padding:0;overflow:visible}.cards button{flex:1}.list{gap:20px}.list .out{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Thẻ có video chạy tại chỗ: khung 4:5, máy tính thấy ba thẻ rồi vuốt ngang */
+.the.quay{display:flex}.the.quay>div{flex:0 0 min(78vw,320px)}.quay video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#dfe8fb}
+@media(min-width:900px){.the.quay>div{flex-basis:330px}}

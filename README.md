@@ -8,7 +8,7 @@ Trang bán hàng ở https://timmo.com.vn. HTML, CSS, JS tĩnh trong `site/`, kh
 | 67 video hướng dẫn | `media/video/` + `video-worker.mjs` | Chạy tay: `npx wrangler deploy --config wrangler.video.jsonc` |
 
 - Video nặng 137 MB nên **không nằm trong git**. Bản gốc ở thư mục `timmo-website-mau/video`.
-- Trang chỉ còn dùng 4 video: `h01`, `h09`, `h21` (trang chính), `b33` (đặt lịch). Trang Hướng dẫn đã bỏ, `huong-dan.html` chuyển về trang chính.
+- Trang chỉ còn dùng 9 video: `h01`, `h09`, `h21`, `h02`, `h03`, `h04`, `h05`, `h26` (trang chính), `b33` (đặt lịch). Trang Hướng dẫn đã bỏ, `huong-dan.html` chuyển về trang chính.
 - Số tiền trên trang phải là số ví dụ. Không đưa lương thật của thợ lên, lương ví dụ để khoảng 1.000 €.
 - Form cuối trang gửi `POST /`, `worker.mjs` lưu vào D1 `timmo-website-enquiries`, bảng `enquiries`. Chưa có thông báo khi có số mới, phải mở bảng ra xem:
   `npx wrangler d1 execute timmo-website-enquiries --remote --command "select * from enquiries order by id desc limit 20"`
