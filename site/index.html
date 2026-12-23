@@ -57,7 +57,7 @@
   </div>
   <div class="phim">
     <div class="seg" id="kenh" role="group" aria-label="Chọn video"></div>
-    <div class="man"><video id="phim" muted loop playsinline preload="none" width="1080" height="1350" poster="bia/h21.webp"></video><img id="anhphim" width="810" height="1012" alt="Màn nhập mật khẩu trước khi vào Thống kê: sai thì báo Mật khẩu không đúng, đúng mới mở" hidden><button type="button" id="tieng">Xem video</button></div>
+    <div class="man"><video id="phim" muted loop playsinline preload="none" width="1080" height="1350" hidden></video><img id="anhphim" width="810" height="1012" alt="" hidden><button type="button" id="tieng">Xem video</button></div>
     <p class="note" id="tenphim"></p>
   </div>
   <ul class="duo">
@@ -298,11 +298,11 @@ $('chat').innerHTML=[
 
 /* Video trên trang: hiện ra thì tự chạy không tiếng, bấm một cái là nghe từ đầu */
 {
-const ds=[["h21","Xoá sổ","Xem dữ liệu của tiệm và tự dọn."],["","Mật khẩu","Mở Thống kê phải nhập mật khẩu của bạn."],["h01","Ghi khách","Thợ ghi một khách, chưa tới 4 giây."],["h09","Chốt sổ","Cuối ngày, app cộng sẵn, bạn bấm chốt."]];
+const ds=[["","Xoá sổ","Bấm Giải phóng là sổ những ngày đã qua xoá hẳn.","xoa-so","Vào Tài khoản, bấm Giải phóng bộ nhớ, xác nhận, app báo đã xoá xong"],["","Mật khẩu","Mở Thống kê phải nhập mật khẩu của bạn.","mat-khau","Màn nhập mật khẩu trước khi vào Thống kê: sai thì báo Mật khẩu không đúng, đúng mới mở"],["h01","Ghi khách","Thợ ghi một khách, chưa tới 4 giây."],["h09","Chốt sổ","Cuối ngày, app cộng sẵn, bạn bấm chốt."]];
 const v=$('phim'),nut=$('tieng'),anh=$('anhphim'),tk=calm||navigator.connection?.saveData;let thay=false,nghe=false;
 const nhan=()=>{nut.hidden=nghe||v.hidden;nut.textContent=v.paused?'Xem video':'Bật tiếng'};
 function chon(i){$('kenh').innerHTML=ds.map((d,j)=>`<button type="button" aria-pressed="${j===i}">${d[1]}</button>`).join('');$('tenphim').textContent=ds[i][2];
-  v.hidden=!ds[i][0];anh.hidden=!v.hidden;if(v.hidden){v.pause();if(!anh.src)anh.src=calm?'anh/mat-khau-tinh.webp':'anh/mat-khau.webp';return nhan()}
+  v.hidden=!ds[i][0];anh.hidden=!v.hidden;if(v.hidden){v.pause();anh.src=`anh/${ds[i][3]}${calm?'-tinh':''}.webp`;anh.alt=ds[i][4];return nhan()}
   v.poster=`bia/${ds[i][0]}.webp`;v.src=`video/${ds[i][0]}.mp4`;if(nghe||(thay&&!tk))v.play().catch(nhan);nhan()}
 v.onplay=v.onpause=nhan;
 nut.onclick=()=>{nghe=true;v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{});nhan()};
