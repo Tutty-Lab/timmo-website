@@ -1,6 +1,6 @@
 // Dùng chung cho trang chính, trang đặt lịch và trang tích điểm. Mỗi trang gọi batDau() sau khi dựng xong phần của mình.
 const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const dong=n=>Math.round(n).toLocaleString('de-DE')+'đ', trieu=n=>(n/1e6).toLocaleString('de-DE',{maximumFractionDigits:2})+'\u00a0triệu';
+const dong=n=>{n=Math.round(n*100)/100;return n.toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0})+'đ'};
 const fill=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
 
 /* Biểu đồ 12 cột cộng dồn từ tháng 1 tới tháng 12. Rê, chạm hoặc bấm mũi tên để đọc từng tháng.

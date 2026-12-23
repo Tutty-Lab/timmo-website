@@ -9,7 +9,7 @@ Trang bán hàng ở https://timmo.com.vn. HTML, CSS, JS tĩnh trong `site/`, kh
 
 - Video nặng 137 MB nên **không nằm trong git**. Bản gốc ở thư mục `timmo-website-mau/video`.
 - Trang chỉ còn dùng 8 video: `h01`, `h09`, `h02`, `h03`, `h04`, `h05`, `h26` (trang chính), `b33` (đặt lịch). Clip xoá sổ và mật khẩu là ảnh động `anh/xoa-so.webp`, `anh/mat-khau.webp`, quay từ màn thật của app với dữ liệu giả. Trang Hướng dẫn đã bỏ, `huong-dan.html` chuyển về trang chính.
-- Số tiền trên trang phải là số ví dụ. Không đưa lương thật của thợ lên, lương ví dụ để khoảng 10.000.000đ. Cả trang ghi tiền Việt (đ), không ghi €. Riêng video cũ đọc số nhỏ kiểu "15 đồng", nên chữ dưới video không ghi số tiền.
+- Số tiền trên trang phải là số ví dụ. Không đưa lương thật của thợ lên, lương ví dụ để khoảng 1.000đ. Cả trang ghi "đ", không ghi €, nhưng độ lớn tính như euro (một khách khoảng 45đ) và để số lẻ cho giống thật, khớp với video đọc "15 đồng".
 - Form cuối trang gửi `POST /`, `worker.mjs` lưu vào D1 `timmo-website-enquiries`, bảng `enquiries`. Chưa có thông báo khi có số mới, phải mở bảng ra xem:
   `npx wrangler d1 execute timmo-website-enquiries --remote --command "select * from enquiries order by id desc limit 20"`
 - Tab trên cùng chép ở đầu ba trang, sửa thì sửa cả ba. Phần dùng chung (gửi form, nút dưới đáy) nằm trong `site/chung.js`.
