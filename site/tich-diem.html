@@ -3,116 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tích điểm giữ khách cũ | Timmo</title>
-<meta name="description" content="Khách khen đẹp rồi đi luôn. Không phải họ chê, họ quên thôi. Timmo tích điểm theo số điện thoại, đủ điểm là có quà, khách nhớ mà ghé lại. Sắp có.">
-<meta property="og:title" content="Khách khen đẹp rồi đi luôn? Họ quên bạn đó.">
-<meta property="og:description" content="Khách khen đẹp rồi đi luôn. Không phải họ chê, họ quên thôi. Timmo tích điểm theo số điện thoại, đủ điểm là có quà, khách nhớ mà ghé lại. Sắp có.">
-<meta property="og:image" content="https://timmo.com.vn/anh/chia-se.jpg">
+<title>Tích điểm cho tiệm nail | Timmo</title>
+<meta name="description" content="Khách tích đủ điểm là có quà nên lại đến tiệm bạn. Quét mã ở quầy, gõ số điện thoại, thợ xác nhận là xong, không cần thẻ giấy. Đi cùng đặt lịch online của Timmo.">
+<meta property="og:title" content="Tích đủ điểm là có quà, khách lại đến tiệm bạn.">
+<meta property="og:description" content="Khách quét mã ở quầy là có điểm, đủ điểm là có quà. Không cần thẻ giấy, không cần đóng dấu.">
+<meta property="og:image" content="https://timmo.com.vn/anh/chia-se-tich-diem.jpg">
 <meta property="og:url" content="https://timmo.com.vn/tich-diem.html">
 <link rel="canonical" href="https://timmo.com.vn/tich-diem.html">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#d93a55">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f63ec'/%3E%3Cpath d='M14 7v13a4 4 0 0 0 5 4M10 13h9' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="home sub1 over">
+<body style="--dau:var(--hot)">
 <header class="top"><div class="in">
   <a class="logo" href="/">timmo</a>
   <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html" class="on" aria-current="page">Tích điểm</a></nav>
-  <div class="act"><a class="go" href="https://hrm.timmo.com.vn/">Đăng nhập</a><a class="btn" href="#thu">Báo tôi khi có</a></div>
+  <div class="act"><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a class="btn" href="#thu">Thử 1 tháng miễn phí</a></div>
 </div></header>
 
-<main id="dau">
-<section class="box two ph hero" id="tich-diem">
-  <div class="pic"><img src="anh/tay-mau.webp" width="1050" height="1299" alt="Bàn tay khách với bộ móng nhiều màu dưới nắng" fetchpriority="high"><div class="noi"><img src="anh/man-diem-the.webp" width="560" height="1199" alt="Thẻ tích điểm của khách trong app: đã có 7 trên 10 điểm"></div></div>
-  <div class="say">
-    <h1><span>Chủ tiệm ơi, khách làm xong</span>
-      <span>khen đẹp lắm, hẹn quay lại,</span>
-      <span>rồi <mark class="lo">đi luôn</mark>. Thẻ giấy bạn phát</span>
-      <span>chắc <mark>rơi đâu mất rồi</mark>.</span>
-      <span class="hit">Họ quên bạn đó.</span></h1>
-    <p class="tag">Sắp có</p>
-    <p class="sub">Không phải khách chê tiệm đâu, họ quên thôi. Cho họ một lý do để nhớ: điểm nằm trong điện thoại, sắp đủ quà là họ ghé.</p>
-    <div class="cta" id="cta"><a class="btn" href="#thu">Báo tôi khi có</a><a class="btn s" href="tel:+84387803007">Gọi hỏi</a></div>
-  </div>
-</section>
-
-<section class="box two" id="quet">
-  <div class="say">
-    <h2><span>Khách <mark>quên mang thẻ</mark>,</span>
-      <span>thợ <mark>quên đóng dấu</mark>,</span>
-      <span>khách nói 7 lần, bạn nhớ 5,</span>
-      <span>cãi thì <mark class="lo">mất lòng</mark>.</span>
-      <span class="hit">Để máy nhớ giùm.</span></h2>
-    <p class="sub">Khách tới, quét một cái là có điểm. Bấm thử xem.</p>
-  </div>
-  <div class="pass"><p><b>Tiệm nail của bạn</b><span id="cnum"></span></p><div class="dots" id="dots" aria-hidden="true"></div><p><span id="csay" aria-live="polite"></span><button type="button" id="cadd"></button></p></div>
-  <div class="vd may cao">
-    <h3>Khách đứng ở quầy, vài giây là xong</h3>
-    <div class="the bon">
-      <figure><img src="anh/man-diem-quet.webp" width="560" height="1199" loading="lazy" alt="Mã quét tích điểm trên máy của tiệm"><figcaption><b>1. Khách quét mã</b>Tiệm để sẵn mã ở quầy</figcaption></figure>
-      <figure><img src="anh/man-diem-so.webp" width="560" height="1199" loading="lazy" alt="Khách nhập số điện thoại để tích điểm"><figcaption><b>2. Gõ số điện thoại</b>Khỏi tài khoản, khỏi mật khẩu</figcaption></figure>
-      <figure><img src="anh/man-diem-duyet.webp" width="560" height="1199" loading="lazy" alt="Thợ chọn dịch vụ và xác nhận điểm cho khách"><figcaption><b>3. Thợ bấm xác nhận</b>Chọn dịch vụ, app tự tính điểm</figcaption></figure>
-      <figure><img src="anh/man-diem-qua.webp" width="560" height="1199" loading="lazy" alt="Phiếu giảm 10% trong app của khách"><figcaption><b>4. Đủ điểm có quà</b>Lần sau khách đưa máy ra là dùng</figcaption></figure>
+<main>
+<section class="mo diem">
+  <div class="loi"><h1>Tích đủ điểm là có quà, khách lại đến tiệm&nbsp;bạn.</h1>
+  <p class="duoi">Khách khen đẹp, hẹn quay lại, rồi quên luôn. Có điểm nằm sẵn trong điện thoại thì khách&nbsp;nhớ.</p>
+  <div class="nut"><a href="#thu">Nhờ Timmo gọi lại</a><a href="tel:+4915259868888"><i data-i="goi"></i>01525 986 8888</a></div></div>
+  <div class="tich1" id="tich1">
+    <div class="themay">
+      <header><i class="ic" data-i="tiem"></i><span><b>Tiệm nail của bạn</b>Thẻ của Anna</span><i class="mat" data-m="vang vui"></i></header>
+      <p class="dem1"><strong id="co"></strong><span id="con"></span></p>
+      <ol class="cham10" id="cham10" aria-hidden="true"></ol>
+      <div class="quat" aria-hidden="true"><i data-i="qua"></i><strong>Giảm 10%</strong><span>cho lần sau đến tiệm bạn</span></div>
+      <span class="cong" id="congdiem" aria-hidden="true">+1</span>
     </div>
-    <p class="note">Đây là bản Timmo đang làm, lúc ra mắt có thể khác đôi chút.</p>
+    <div class="bam vang"><button type="button" id="cong1"></button><p id="loidiem" role="status"></p></div>
   </div>
 </section>
 
-<section class="box two dao" id="qua">
-  <div class="say">
-    <h2><span>Tặng nhiều thì <mark class="lo">sợ lỗ</mark>,</span>
-      <span>tặng ít thì khách bĩu môi.</span>
-      <span>Bạn đừng đoán nữa,</span>
-      <span><mark>kéo thử</mark> là thấy.</span>
-      <span class="hit">Tặng vừa thôi.</span></h2>
+<section class="dem" id="quet">
+  <img class="sau" src="anh/den-ban.webp?2" width="1000" height="840" loading="lazy" alt="">
+  <div class="loi"><h2>Khách đứng ở&nbsp;quầy, vài&nbsp;giây là&nbsp;xong.</h2>
+  <p class="duoi">Khách không phải giữ thẻ giấy, thợ không phải đóng dấu. Khách đến mấy lần, máy nhớ&nbsp;hết.</p></div>
+  <div class="don buoc hien" id="don">
+    <article class="o" style="--n:0"><header class="d"><i class="ic" data-i="quet"></i><i class="tich" data-i="v"></i></header><h3>Khách quét mã</h3><p>Mã để sẵn ở quầy</p><div class="hinhma" id="hinhma" aria-hidden="true"></div></article>
+    <article class="o" style="--n:1"><header class="q"><i class="ic" data-i="goi"></i><i class="tich" data-i="v"></i></header><h3>Gõ số của mình</h3><p>Không cần mật khẩu</p><div class="goso" aria-hidden="true"><small>Số điện thoại</small><b><span>+49 151 234…</span></b><em>Gửi</em></div></article>
+    <article class="o" style="--n:2"><header class="g"><i class="ic" data-i="son"></i><i class="tich" data-i="v"></i></header><h3>Thợ xác nhận</h3><p>App tự tính điểm</p><div class="dv" aria-hidden="true"><p><span>Sơn gel</span><b>+3</b></p><p><span>Dặm móng</span><b>+2</b></p><p><span>Anna được</span><b>+5</b></p></div></article>
+    <article class="o" style="--n:3"><header class="t"><i class="ic" data-i="qua"></i><i class="tich" data-i="v"></i></header><h3>Đủ điểm có quà</h3><p>Đưa máy ra là dùng</p><div class="phieu10" aria-hidden="true"><strong>−10%</strong><span>cho lần sau</span></div></article>
+    <span class="xu" style="--n:0" aria-hidden="true">★</span><span class="xu" style="--n:1" aria-hidden="true">★</span><span class="xu" style="--n:2" aria-hidden="true">★</span>
+    <div class="bam"><button type="button" id="quetthu">Quét thử</button><p id="loiquet" role="status">Bấm thử đi bạn</p></div>
   </div>
-  <div class="slip pad">
-    <label class="pull" for="need"><span>Khách tới đủ <b id="needv"></b></span><input id="need" type="range" min="3" max="20" step="1" value="8"></label>
-    <label class="pull" for="gift"><span>Tiệm tặng <b id="giftv"></b></span><input id="gift" type="range" min="5" max="45" step="5" value="10"></label>
-    <ul class="rows"><li><span>Lúc đó khách đã làm<small>mỗi lần 45đ</small></span><b class="n" id="spent"></b></li></ul>
-    <p class="total"><span>Quà bằng</span><strong id="share" aria-live="polite"></strong></p>
-    <div class="khuc do" id="phan" role="img"><i class="c"></i><i class="b"></i></div>
-    <p class="note">số tiền khách đã làm ở tiệm.</p>
+</section>
+
+<section class="vong" id="dat-lich">
+  <div class="loi"><h2>Tích điểm đi cùng đặt lịch thì khách cứ quay&nbsp;lại.</h2>
+  <p class="duoi">Khách đặt online, đến làm, được cộng điểm. Sắp đủ quà rồi, tội gì sang tiệm khác mà tích lại từ&nbsp;đầu.</p>
+  <a class="xem" href="dat-lich.html">Xem đặt lịch</a></div>
+  <div class="ban1" id="ban1">
+    <svg class="duong" id="duong" aria-hidden="true"></svg>
+    <figure class="tiem"><img src="anh/tay-mau.webp" width="1050" height="1299" loading="lazy" alt="Bộ móng khách vừa làm xong"><figcaption><b>Tiệm bạn</b>Khách lại đến</figcaption></figure>
+    <p class="bao d v1"><i class="ic" data-i="lich"></i><span><b>Đặt lịch</b>Khách chọn giờ</span></p>
+    <p class="bao noi g v2"><i class="ic" data-i="chuong"></i><span><b>Trước hẹn</b>App nhắc khách</span></p>
+    <p class="bao noi t v3"><i class="ic" data-i="sao"></i><span><b>Làm xong</b>Được cộng điểm</span></p>
+    <p class="bao q v4"><i class="ic" data-i="qua"></i><span><b>Đủ điểm</b>Có quà lần sau</span></p>
   </div>
-  <ul class="duo">
-    <li>Tính điểm theo<b>Lần tới</b>hoặc theo từng dịch vụ, tiệm chọn.</li>
-    <li>Quà là<b>Tiền hay %</b>có hạn dùng hoặc không, tiệm chọn.</li>
-    <li>Một khách một ngày<b>Tính một lần</b>Muốn nhiều hơn thì bạn chỉnh.</li>
-    <li>Lúc khách dùng quà<b>Hỏi lại khách</b>Khách xác nhận qua email rồi mới trừ.</li>
+</section>
+
+<section class="tang" id="qua">
+  <div class="loi"><h2>Tặng bao&nbsp;nhiêu thì&nbsp;vừa?</h2>
+  <p class="duoi">Tặng nhiều thì sợ lỗ, tặng ít thì khách chê. Bạn kéo thử là&nbsp;thấy.</p></div>
+  <div class="tinhqua">
+    <label for="need"><span>Khách đến đủ</span><b id="needv"></b><input id="need" type="range" min="3" max="20" step="1" value="8"></label>
+    <label for="gift"><span>Tiệm tặng</span><b id="giftv"></b><input id="gift" type="range" min="5" max="45" step="5" value="10"></label>
+    <div class="ra"><p><span>Quà bằng</span><strong id="share" aria-live="polite"></strong></p><p><span id="spent"></span></p><div class="khuc" id="phan" role="img"><i></i><i></i></div></div>
+  </div>
+  <ul class="muc bon4">
+    <li class="t"><i class="ic" data-i="sao"></i><b>Tính điểm</b>Theo lần đến hay theo từng dịch vụ, tiệm chọn</li>
+    <li class="d"><i class="ic" data-i="phieu"></i><b>Quà</b>Bớt tiền hay bớt %, có hạn hay không, tiệm chọn</li>
+    <li class="q"><i class="ic" data-i="gio"></i><b>Một ngày một lần</b>Muốn cộng nhiều hơn thì bạn chỉnh</li>
+    <li class="n"><i class="ic" data-i="thu"></i><b>Dùng quà</b>Khách xác nhận qua email rồi mới trừ</li>
   </ul>
 </section>
 
-<section class="box two t troi" id="hoi">
-  <div class="say">
-    <h2><span>Xài thẻ giấy quen rồi,</span>
-      <span>giờ đổi, <mark>sợ rắc rối</mark>?</span>
-      <span>Ai cũng nghĩ vậy.</span>
-      <span class="hit">Hỏi thử đi bạn.</span></h2>
-  </div>
+<section class="hoi" id="hoi">
+  <div class="loi"><h2>Quen thẻ giấy rồi, giờ đổi sợ rắc&nbsp;rối?</h2>
+  <p class="duoi">Mấy câu này chủ tiệm nào cũng hỏi. Câu của bạn chưa có thì gọi Timmo&nbsp;nhé.</p></div>
   <div class="faq">
-    <details open><summary>“Bao giờ mới có?”</summary><p>Timmo đang làm, chưa dám hứa ngày. Bạn để lại số, có là Timmo gọi liền.</p></details>
-    <details><summary>“Khách có phải cài app không?”</summary><p>Có, một lần. Khách quét mã ở quầy là ra chỗ tải, lần sau chỉ việc quét. Không phải tạo tài khoản hay mật khẩu.</p></details>
-    <details><summary>“Khách lớn tuổi không rành điện thoại thì sao?”</summary><p>Thì mình làm giùm. Khách đọc số điện thoại, bạn hay thợ cộng điểm cho.</p></details>
-    <details><summary>“Cộng nhầm thì sửa được không?”</summary><p>Được chứ. Bạn cộng hoặc trừ lại, ghi lý do, sau này mở ra vẫn thấy ai sửa.</p></details>
+    <details open><summary>Khách có phải cài app không?</summary><p>Có, một lần thôi. Khách quét mã ở quầy là ra chỗ tải, lần sau chỉ việc quét. Không phải tạo tài khoản hay mật khẩu.</p></details>
+    <details><summary>Khách lớn tuổi không rành điện thoại thì sao?</summary><p>Thì mình làm hộ. Khách đọc số điện thoại, bạn hay thợ cộng điểm cho khách.</p></details>
+    <details><summary>Thẻ giấy khách đang tích dở thì sao?</summary><p>Khách có mấy dấu thì bạn cộng tay ngần ấy điểm, ghi lý do. Từ đó máy nhớ.</p></details>
+    <details><summary>Cộng nhầm thì sửa được không?</summary><p>Được chứ. Chủ tiệm trừ lại, ghi lý do, sau này mở ra vẫn thấy ai sửa.</p></details>
   </div>
 </section>
 
-<section class="box two ph" id="thu">
-  <div class="pic"><img src="anh/son-vang.webp" width="1200" height="900" loading="lazy" alt="Kệ sơn gel nắp vàng xếp ngay ngắn trong tiệm"></div>
-  <div class="say">
-    <h2><span>Phần này Timmo <mark>đang làm</mark>,</span>
-      <span>chưa xong đâu, nói thật.</span>
-      <span>Bạn để lại số,</span>
-      <span class="hit">có là gọi liền.</span></h2>
-    <p class="sub">Còn quản lý tiệm với đặt lịch thì dùng được ngay, tháng đầu miễn phí.</p>
-    <form class="ask" id="ask" data-product="Tích điểm">
+<section class="goi" id="thu">
+  <img class="sau" src="anh/son.webp" width="1200" height="900" loading="lazy" alt="">
+  <div class="loi"><h2>Bạn để lại số, Timmo gọi&nbsp;lại.</h2>
+  <p class="duoi">Bao nhiêu điểm thì tặng, tặng gì cho vừa, Timmo cài cùng bạn. Quản lý tiệm với đặt lịch thì tháng đầu miễn&nbsp;phí.</p></div>
+  <div class="giay">
+    <form class="ask" data-product="Tích điểm">
       <label for="phone">Số điện thoại của bạn<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 …" minlength="7" required></label>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn">Báo tôi khi có</button>
+      <button class="btn">Nhờ Timmo gọi lại</button>
     </form>
-    <p class="note" id="asked" role="status">Số của bạn chỉ dùng để gọi tư vấn. Hoặc gọi <a href="tel:+84387803007">+84&nbsp;387&nbsp;803&nbsp;007</a>.</p>
+    <p role="status">Số của bạn chỉ dùng để gọi tư vấn.</p>
+    <a class="tel" href="tel:+4915259868888"><i data-i="goi"></i>01525 986 8888</a>
   </div>
 </section>
 </main>
@@ -121,21 +115,41 @@
   <a class="logo" href="/">timmo</a>
   <nav aria-label="Cuối trang"><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="privacy.html">Chính sách quyền riêng tư</a></nav>
   <p>Công ty TNHH TuttyLab, mã số thuế 0319610602<br>Tầng 3, VietPhone Building, 320 Lê Quang Định, phường Bình Lợi Trung, TP. Hồ Chí Minh</p>
-  <p>Tên khách, tên thợ và số tiền trên trang là ví dụ.</p>
+  <p>Tin nhắn, tên người và số tiền trên trang là ví dụ.</p>
 </div></footer>
-<div class="dock" id="dock"><a class="btn" href="#thu">Báo tôi khi có</a><a class="btn s" href="tel:+84387803007">Gọi</a></div>
+<div class="dock" id="dock"><a href="#thu">Nhờ Timmo gọi lại</a><a href="tel:+4915259868888"><i data-i="goi"></i>Gọi</a></div>
 
 <script src="chung.js"></script>
 <script>
 {
-const FULL=8;let got=6;
-function stamp(){$('dots').innerHTML=Array.from({length:FULL},(_,i)=>`<i class="${i<got?'on':''}"></i>`).join('');$('cnum').textContent=`${got}/${FULL} lần`;$('csay').textContent=got<FULL?`Còn ${FULL-got} lần là được 10đ`:'Đủ rồi, tặng khách 10đ';$('cadd').textContent=got<FULL?'Thêm 1 lần':'Dùng quà'}
-$('cadd').onclick=()=>{got=got<FULL?got+1:0;stamp()};stamp();
-/* Quà bằng bao nhiêu phần trăm tiền khách đã làm */
-function gift(){const n=+$('need').value,g=+$('gift').value;$('needv').textContent=n+' lần';$('giftv').textContent=dong(g);$('spent').textContent=dong(n*45);$('share').textContent=(g/(n*45)*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';$('phan').firstChild.style.flex=g;$('phan').lastChild.style.flex=n*45-g;$('phan').setAttribute('aria-label',`Quà ${dong(g)} trên ${dong(n*45)}`);fill($('need'));fill($('gift'))}
+/* Thẻ của Anna: bấm thêm từng điểm, đủ mười thì ra quà */
+const DU=10;let got=7;
+function ve1(them){const du=got>=DU,t=$('tich1');t.classList.toggle('du',du);$('co').innerHTML=got+'<small>/'+DU+'</small>';$('con').textContent=du?'Đủ rồi, khách có quà':`Còn ${DU-got} điểm nữa có quà`;
+ $('cham10').innerHTML=Array.from({length:DU},(_,i)=>`<li class="${i<got?'co1':''}${them&&i===got-1?' vua':''}">${hinh(i===DU-1?'qua':'v')}</li>`).join('');
+ $('cong1').textContent=du?'Tích từ đầu':'Cộng 1 điểm';$('loidiem').textContent=du?'Lần sau Anna đưa máy ra là được giảm':'Bấm thử đi bạn';
+ if(them){const c=$('congdiem');c.classList.remove('nay');void c.offsetWidth;c.classList.add('nay')}}
+$('cong1').onclick=()=>{const them=got<DU;got=them?got+1:0;ve1(them)};ve1();
+
+/* Mã quét vẽ cho giống, quét không ra gì */
+{const N=21,o=(x,y)=>[[0,0],[N-7,0],[0,N-7]].some(([a,b])=>x>=a-1&&x<a+8&&y>=b-1&&y<b+8);let s='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!o(x,y)&&(x*7+y*13+x*y*5+(x^y)*3)%9<5)s+=`M${x} ${y}h1v1h-1z`;
+const mat1=[[0,0],[N-7,0],[0,N-7]].map(([a,b])=>`<path d="M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5z" fill-rule="evenodd"/><path d="M${a+2} ${b+2}h3v3h-3z"/>`).join('');$('hinhma').innerHTML=`<svg viewBox="0 0 ${N} ${N}" fill="currentColor"><path d="${s}"/>${mat1}</svg><i></i>`}
+/* Quét thử: bốn bước chạy lần lượt */
+let hen=[];$('quetthu').onclick=()=>{hen.forEach(clearTimeout);const d=$('don'),b=$('quetthu'),l=$('loiquet');d.classList.remove('xong','chay','cho');void d.offsetWidth;d.classList.add('chay');b.disabled=true;b.textContent='Đang quét…';l.textContent='Khách quét, gõ số, thợ xác nhận';
+ hen=[setTimeout(()=>{d.classList.add('xong');b.disabled=false;b.textContent='Được 5 điểm';l.textContent='Xong rồi đấy. Anna có điểm trong máy.'},calm?0:2500),setTimeout(()=>{d.classList.remove('xong');b.textContent='Quét thử';l.textContent='Bấm thử đi bạn'},calm?6000:8500)]};
+
+/* Vòng khép kín: khách chạy một vòng rồi lại đặt lịch */
+const ban=$('ban1'),svg=$('duong'),chip=all('.bao',ban),tiem=ban.querySelector('.tiem');ban.insertAdjacentHTML('beforeend','<i class="mat di"></i>');const di=ban.querySelector('.di');di.innerHTML=mat('vang vui');let L=0,c=[],p0;
+function ve(){const R=70,o=ban.getBoundingClientRect(),h=e=>{const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,X:r.right-o.left,Y:r.bottom-o.top}},k=chip.map(h),hub=h(tiem),x=30,X=o.width-30,y=(k[0].y+k[0].Y)/2,Y=(k[2].y+k[2].Y)/2,
+ d=`M${x} ${(y+Y)/2}V${y+R}A${R} ${R} 0 0 1 ${x+R} ${y}H${X-R}A${R} ${R} 0 0 1 ${X} ${y+R}V${Y-R}A${R} ${R} 0 0 1 ${X-R} ${Y}H${x+R}A${R} ${R} 0 0 1 ${x} ${Y-R}Z`;
+ svg.innerHTML=`<path class="nen" d="${d}"/><path id="p0" d="${d}"/>`;p0=$('p0');svg.insertAdjacentHTML('beforeend',muiTen(p0,(a,b)=>k.some(r=>a>r.x-10&&a<r.X+10&&b>r.y-10&&b<r.Y+10)));L=p0.getTotalLength();c=k.map(r=>ganNhat(p0,(r.x+r.X)/2,(r.y+r.Y)/2));if(calm)dat(.02)}
+function dat(p){const q=p0.getPointAtLength(L*p);di.style.transform=`translate(${q.x}px,${q.y}px)`;chip.forEach((e,i)=>e.classList.toggle('on',Math.abs(p-c[i])<.06))}
+
+/* Quà bằng bao nhiêu phần trăm tiền khách đã làm, mỗi lần 45,90đ */
+function gift(){const n=+$('need').value,g=+$('gift').value,t=n*45.9;$('needv').textContent=n+' lần';$('giftv').textContent=dong(g);$('spent').textContent=`số tiền khách đã làm: ${n} lần, ${dong(t)}`;$('share').textContent=(g/t*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';const [a,b]=$('phan').children;a.style.flexGrow=g;b.style.flexGrow=t-g;$('phan').setAttribute('aria-label',`Quà ${dong(g)} trên ${dong(t)}`);fill($('need'));fill($('gift'))}
 $('need').oninput=$('gift').oninput=gift;gift();
 
 batDau();
+new ResizeObserver(ve).observe(ban);document.fonts?.ready.then(ve);ve();if(!calm)chayDeu(ban,t=>dat((t/9500)%1));
 }
 </script>
 </body>
