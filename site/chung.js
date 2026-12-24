@@ -36,7 +36,7 @@ function mayHuy(e){
   e.insertAdjacentHTML('beforeend','<div class="khe" aria-hidden="true"><div class="vun">'+Array.from({length:26},(_,i)=>`<i style="--n:${i*7%5};--g:${i*37%15-7}deg"></i>`).join('')+'</div></div><div class="bam"><button type="button"></button><p role="status"></p></div>');
   const b=e.querySelector('.bam button'),p=e.querySelector('.bam p'),con=e.querySelector('.sach span');let hen,buoc=0;
   const ve=k=>{clearTimeout(hen);e.classList.toggle('moi',buoc===3&&!k);buoc=k;['lan1','dang','xong'].forEach((c,i)=>e.classList.toggle(c,i+1===k));b.disabled=k===2;con.innerHTML=e.dataset.con;
-    b.textContent=[e.dataset.nut,'Xoá hẳn nhé?','Đang xoá…','Xoá xong rồi'][k];p.textContent=['Bấm thử đi bạn','App hỏi lại cho chắc, bấm lần nữa là xoá','Chờ một tí…',e.dataset.xong+', không lấy lại được'][k];
+    b.textContent=[e.dataset.nut,'Xoá hẳn nhé?','Đang xoá…','Xoá xong rồi'][k];p.textContent=['Bạn bấm thử xem','App hỏi lại cho chắc, bấm lần nữa là xoá','Chờ một tí…',e.dataset.xong+', không lấy lại được'][k];
     if(k)hen=setTimeout(ve,[0,8000,calm?250:1300,9000][k],k===2?3:0)};
   e.lai=()=>ve(0);b.onclick=()=>ve([1,2,2,0][buoc]);ve(0);
 }
@@ -56,8 +56,7 @@ if('ResizeObserver'in window)all('.don').forEach(d=>new ResizeObserver(()=>d.sty
 /* Trang mở xong thì tải luôn ảnh ở phía dưới, lướt tới là có sẵn */
 const tainot=()=>{if(!navigator.connection?.saveData)all('img[loading=lazy]').forEach(i=>i.loading='eager')};document.readyState==='complete'?tainot():addEventListener('load',tainot);
 
-/* Đầu trang đổi nền khi cuộn. Nút dưới đáy điện thoại chỉ hiện khi không thấy nút nào khác */
-let tick=0;const mark=()=>{tick=0;document.body.classList.toggle('run',scrollY>8)};addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(mark)},{passive:true});mark();
+/* Nút dưới đáy điện thoại chỉ hiện khi không thấy nút nào khác */
 if(io){const thay=new Set(),o=new IntersectionObserver(l=>{l.forEach(e=>thay[e.isIntersecting?'add':'delete'](e.target));$('dock').classList.toggle('up',!thay.size)});all('.nut,#thu,footer').forEach(e=>o.observe(e))}
 
 /* Gửi số cho Timmo: cùng địa chỉ trang này, máy chủ lưu lại (worker.mjs) */
