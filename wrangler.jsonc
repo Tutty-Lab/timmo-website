@@ -16,9 +16,10 @@
     { "name": "CONTACT_LIMIT", "namespace_id": "106101", "simple": { "limit": 5, "period": 60 } }
   ],
   // timmo.com.vn/* còn lại là app quản lý (Pages), nên chỉ nhận đúng các đường dẫn của trang này.
-  // /_next, /fonts, /screens: giữ để quay lại bản cũ được bằng `wrangler rollback`.
+  // /screens: trang Chia lương đang mở ở /screens/chia-luong. /_next, /fonts: giữ để quay lại bản cũ được bằng `wrangler rollback`.
   "routes": [
     { "pattern": "timmo.com.vn/", "zone_name": "timmo.com.vn" },
+    { "pattern": "timmo.com.vn/chia-luong.html*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/dat-lich.html*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/tich-diem.html*", "zone_name": "timmo.com.vn" },
     { "pattern": "timmo.com.vn/huong-dan.html*", "zone_name": "timmo.com.vn" },

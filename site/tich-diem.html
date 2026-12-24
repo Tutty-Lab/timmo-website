@@ -14,12 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f63ec'/%3E%3Cpath d='M14 7v13a4 4 0 0 0 5 4M10 13h9' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body style="--dau:var(--hot)">
 <header class="top"><div class="in">
   <a class="logo" href="/">timmo</a>
-  <nav class="toc" aria-label="Các trang"><a href="/">Quản lý tiệm</a><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html" class="on" aria-current="page">Tích điểm</a></nav>
+  <nav class="toc" aria-label="Các trang"><a href="/">Trang chủ</a><a href="/screens/chia-luong">Chia lương</a><a href="/tich-diem.html" class="on" aria-current="page">Tích điểm</a><a href="/dat-lich.html">Đặt lịch</a></nav>
   <div class="act"><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a class="btn" href="#thu">Thử 1 tháng miễn phí</a></div>
 </div></header>
 
@@ -41,7 +41,7 @@
 </section>
 
 <section class="dem" id="quet">
-  <img class="sau" src="anh/den-ban.webp?2" width="1000" height="840" loading="lazy" alt="">
+  <img class="sau" src="/anh/den-ban.webp?2" width="1000" height="840" loading="lazy" alt="">
   <div class="loi"><h2>Khách đứng ở&nbsp;quầy, vài&nbsp;giây là&nbsp;xong.</h2>
   <p class="duoi">Khách không phải giữ thẻ giấy, thợ không phải đóng dấu. Khách đến mấy lần, máy nhớ&nbsp;hết.</p></div>
   <div class="don buoc hien" id="don">
@@ -57,10 +57,10 @@
 <section class="vong" id="dat-lich">
   <div class="loi"><h2>Tích điểm đi cùng đặt lịch thì khách cứ quay&nbsp;lại.</h2>
   <p class="duoi">Khách đặt online, đến làm, được cộng điểm. Sắp đủ quà rồi, tội gì sang tiệm khác mà tích lại từ&nbsp;đầu.</p>
-  <a class="xem" href="dat-lich.html">Xem đặt lịch</a></div>
+  <a class="xem" href="/dat-lich.html">Xem đặt lịch</a></div>
   <div class="ban1" id="ban1">
     <svg class="duong" id="duong" aria-hidden="true"></svg>
-    <figure class="tiem"><img src="anh/tay-mau.webp" width="1050" height="1299" loading="lazy" alt="Bộ móng khách vừa làm xong"><figcaption><b>Tiệm bạn</b>Khách lại đến</figcaption></figure>
+    <figure class="tiem"><img src="/anh/tay-mau.webp" width="1050" height="1299" loading="lazy" alt="Bộ móng khách vừa làm xong"><figcaption><b>Tiệm bạn</b>Khách lại đến</figcaption></figure>
     <p class="bao d v1"><i class="ic" data-i="lich"></i><span><b>Đặt lịch</b>Khách chọn giờ</span></p>
     <p class="bao noi g v2"><i class="ic" data-i="chuong"></i><span><b>Trước hẹn</b>App nhắc khách</span></p>
     <p class="bao noi t v3"><i class="ic" data-i="sao"></i><span><b>Làm xong</b>Được cộng điểm</span></p>
@@ -84,6 +84,15 @@
   </ul>
 </section>
 
+<section class="huyso" id="xoa">
+  <div class="loi"><h2>Khách đòi xoá là xoá&nbsp;được.</h2>
+  <p class="duoi">Khách Đức kỹ chuyện này lắm. Hôm nào khách không muốn để số điện thoại ở tiệm nữa thì bạn bấm xoá, số, điểm, quà mất&nbsp;hẳn.</p></div>
+  <div class="huy" data-nut="Xoá khách này" data-xong="Đã xoá Anna" data-con="Khách khác vẫn còn&nbsp;nguyên.">
+    <div class="khaygiay"><div class="sosach"><header><i class="mat" data-m="vang vui"></i><span><b>Anna</b>Khách tích điểm</span></header>
+      <ul><li><span>Số điện thoại</span><b>+49 151 234…</b></li><li><span>Đang có</span><b>7 điểm</b></li><li><span>Quà chưa dùng</span><b>1 phiếu</b></li><li><span>Thẻ trong máy khách</span><b>1 thẻ</b></li></ul></div></div>
+  </div>
+</section>
+
 <section class="hoi" id="hoi">
   <div class="loi"><h2>Quen thẻ giấy rồi, giờ đổi sợ rắc&nbsp;rối?</h2>
   <p class="duoi">Mấy câu này chủ tiệm nào cũng hỏi. Câu của bạn chưa có thì gọi Timmo&nbsp;nhé.</p></div>
@@ -96,7 +105,7 @@
 </section>
 
 <section class="goi" id="thu">
-  <img class="sau" src="anh/son.webp" width="1200" height="900" loading="lazy" alt="">
+  <img class="sau" src="/anh/son.webp" width="1200" height="900" loading="lazy" alt="">
   <div class="loi"><h2>Bạn để lại số, Timmo gọi&nbsp;lại.</h2>
   <p class="duoi">Bao nhiêu điểm thì tặng, tặng gì cho vừa, Timmo cài cùng bạn. Quản lý tiệm với đặt lịch thì tháng đầu miễn&nbsp;phí.</p></div>
   <div class="giay">
@@ -113,13 +122,13 @@
 
 <footer><div class="in">
   <a class="logo" href="/">timmo</a>
-  <nav aria-label="Cuối trang"><a href="dat-lich.html">Đặt lịch</a><a href="tich-diem.html">Tích điểm</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="privacy.html">Chính sách quyền riêng tư</a></nav>
+  <nav aria-label="Cuối trang"><a href="/screens/chia-luong">Chia lương</a><a href="/tich-diem.html">Tích điểm</a><a href="/dat-lich.html">Đặt lịch</a><a href="https://hrm.timmo.com.vn/">Đăng nhập</a><a href="/privacy.html">Chính sách quyền riêng tư</a></nav>
   <p>Công ty TNHH TuttyLab, mã số thuế 0319610602<br>Tầng 3, VietPhone Building, 320 Lê Quang Định, phường Bình Lợi Trung, TP. Hồ Chí Minh</p>
   <p>Tin nhắn, tên người và số tiền trên trang là ví dụ.</p>
 </div></footer>
 <div class="dock" id="dock"><a href="#thu">Nhờ Timmo gọi lại</a><a href="tel:+4915259868888"><i data-i="goi"></i>Gọi</a></div>
 
-<script src="chung.js"></script>
+<script src="/chung.js"></script>
 <script>
 {
 /* Thẻ của Anna: bấm thêm từng điểm, đủ mười thì ra quà */

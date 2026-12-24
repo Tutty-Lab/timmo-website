@@ -39,6 +39,11 @@ export default {
       url.pathname = "/index.html";
       return env.ASSETS.fetch(new Request(url, request));
     }
+    // Trang Chia lương mở ở /screens/chia-luong, vì Cloudflare chưa gắn /chia-luong.html vào trang này (xem README).
+    if (/^\/screens\/chia-luong(\.html)?\/?$/.test(url.pathname)) {
+      url.pathname = "/chia-luong.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     // Trang Hướng dẫn đã bỏ: đường dẫn cũ đưa về trang chính.
     if (url.pathname === "/huong-dan.html") return Response.redirect(`${url.origin}/`, 302);
     const found = await env.ASSETS.fetch(request);

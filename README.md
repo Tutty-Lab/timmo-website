@@ -4,21 +4,24 @@ Trang bán hàng ở https://timmo.com.vn. HTML, CSS, JS tĩnh trong `site/`, kh
 
 | Phần | Ở đâu | Đăng lên thế nào |
 | --- | --- | --- |
-| `index.html` (quản lý tiệm), `dat-lich.html`, `tich-diem.html`, `privacy.html` | `site/` + `worker.mjs` | Push `main` là tự lên (`.github/workflows/publish.yml`) |
+| Bốn trang `index.html` (trang chủ), `chia-luong.html`, `tich-diem.html`, `dat-lich.html`, thêm `privacy.html` | `site/` + `worker.mjs` | Push `main` là tự lên (`.github/workflows/publish.yml`) |
 | 67 video hướng dẫn | `media/video/` + `video-worker.mjs` | Chạy tay: `npx wrangler deploy --config wrangler.video.jsonc` |
 
+- **Trang Chia lương mở ở https://timmo.com.vn/screens/chia-luong**, tệp là `site/chia-luong.html`, `worker.mjs` nối hai cái với nhau. Lý do: Cloudflare chỉ đưa vào trang này đúng các đường dẫn đã gắn, `/screens/*` có sẵn còn `/chia-luong.html` thì chưa, mở ra là app quản lý. Mã đăng web đang thiếu quyền "Workers Routes: Edit" nên chưa gắn thêm được. Gắn xong (dòng `chia-luong.html*` đã có trong `wrangler.jsonc`) thì đổi link ở bốn trang sang `/chia-luong.html`, vẫn để đường cũ chạy.
+- Vì có trang nằm dưới `/screens/` nên ảnh, CSS, JS, link trong cả bốn trang đều viết từ gốc (`/anh/...`, `/style.css`), không viết tương đối.
 - Video nặng 137 MB nên **không nằm trong git**. Bản gốc ở thư mục `timmo-website-mau/video`.
-- Trang chỉ còn dùng 3 video: `h01`, `h09` (trang chính), `b33` (đặt lịch). Clip xoá sổ và mật khẩu là ảnh động `anh/xoa-so.webp`, `anh/mat-khau.webp`, quay từ màn thật của app với dữ liệu giả. Trang Hướng dẫn đã bỏ, `huong-dan.html` chuyển về trang chính.
+- Trang chỉ còn dùng 3 video: `h09` (trang chủ), `h01` (chia lương), `b33` (đặt lịch). Clip xoá sổ và mật khẩu là ảnh động `anh/xoa-so.webp`, `anh/mat-khau.webp`, quay từ màn thật của app với dữ liệu giả. Nút `data-phim="h09"` mở video, `data-phim="xoa-so.webp"` mở ảnh động. Trang Hướng dẫn đã bỏ, `huong-dan.html` chuyển về trang chính.
 - Số tiền trên trang phải là số ví dụ. Không đưa lương thật của thợ lên, lương ví dụ để khoảng 1.000đ. Số ví dụ ghi "đ", không ghi € (riêng "40 lượt đặt, 1.500 € một tháng" ở `dat-lich.html#yeu-cau` là số ước tính chủ Timmo đưa, phải giữ chữ "ước tính"), nhưng độ lớn tính như euro (một khách khoảng 45đ) và để số lẻ cho giống thật, khớp với video đọc "15 đồng".
 - Form cuối trang gửi `POST /`, `worker.mjs` lưu vào D1 `timmo-website-enquiries`, bảng `enquiries`. Chưa có thông báo khi có số mới, phải mở bảng ra xem:
   `npx wrangler d1 execute timmo-website-enquiries --remote --command "select * from enquiries order by id desc limit 20"`
-- Tab trên cùng, chân trang và nút dưới đáy chép ở cả ba trang, sửa thì sửa cả ba. Phần dùng chung (hình vẽ nét, mặt người vẽ, chuyển động, video, gửi form) nằm trong `site/chung.js`, màu và khối nằm trong `site/style.css`.
-- Kiểu trang: mỗi phần là một khối màu lớn bo tròn (xanh dương, xanh lá, đỏ, vàng, nền đêm), chữ to, thẻ trắng nổi, mỗi trang có vài nút cho khách bấm thử (Chốt sổ, Tính lương, Nhận khách, Cộng 1 điểm). Làm thêm phần mới thì ghép từ các khối có sẵn.
+- **"Xoá được" phải có trên cả bốn trang** (chủ Timmo dặn, quan trọng): khối đỏ `.huyso` với máy huỷ giấy `.huy`, bấm một lần app hỏi lại, bấm lần nữa tờ giấy chạy vào máy. Tên nút, câu báo xong và câu "còn lại gì" ghi ở `data-nut`, `data-xong`, `data-con`, phần còn lại `mayHuy` trong `chung.js` lo. Trang chủ có thêm dòng nhỏ ngay đầu trang dẫn xuống đó. Chỉ ghi những gì app xoá thật: sổ và lương xoá hết các ngày đã qua (thợ, bảng giá vẫn còn), lịch hẹn xoá theo tuần, tháng hay tất cả lịch đã qua, khách tích điểm xoá từng người.
+- Tab trên cùng, chân trang và nút dưới đáy chép ở cả bốn trang, sửa thì sửa cả bốn. Phần dùng chung (hình vẽ nét, mặt người vẽ, chuyển động, video, gửi form) nằm trong `site/chung.js`, màu và khối nằm trong `site/style.css`.
+- Kiểu trang: mỗi phần là một khối màu lớn bo tròn (xanh dương, xanh lá, đỏ, vàng, nền đêm), chữ to, thẻ trắng nổi, mỗi trang có vài nút cho khách bấm thử (Chốt sổ, Tính lương, Nhận khách, Cộng 1 điểm, Xoá sổ cũ). Làm thêm phần mới thì ghép từ các khối có sẵn.
 - **Không dùng ảnh người thật.** Chỉ ảnh tay đang làm móng, bàn ghế, lọ sơn. Mặt khách, mặt thợ là hình vẽ trong `chung.js`.
-- Số điện thoại 01525 986 8888 nằm ở ba trang và trong câu báo lỗi của form (`chung.js`), đổi số thì đổi hết.
-- Lương của Lan (`index.html#luong`) và các con số khác do mã trong trang tự tính ra, đổi một khoản thì tổng tự đổi.
+- Số điện thoại 01525 986 8888 nằm ở bốn trang và trong câu báo lỗi của form (`chung.js`), đổi số thì đổi hết.
+- Lương của Lan (`chia-luong.html#luong`), chia cho hai thợ, tổng lương cả tiệm và các con số khác do mã trong trang tự tính ra, đổi một khoản thì tổng tự đổi.
 - Cache: ảnh giữ 30 ngày trên máy khách (`site/_headers`), video 7 ngày (`video-worker.mjs`), HTML, CSS, JS luôn hỏi lại bản mới. **Thay ảnh thì đặt tên tệp mới**, không thì khách cũ còn thấy ảnh cũ tới 30 ngày.
-- Ảnh dùng WebP, nén bằng `cwebp -q 76 -m 6`. Riêng ba ảnh `chia-se-*.jpg` hiện khi chia sẻ link nên để JPG, 1200 x 630.
+- Ảnh dùng WebP, nén bằng `cwebp -q 76 -m 6`. Riêng bốn ảnh `chia-se-*.jpg` hiện khi chia sẻ link nên để JPG, 1200 x 630.
 - `timmo.com.vn/*` còn lại là app quản lý. Thêm tệp ở đường dẫn mới thì phải thêm `routes` trong `wrangler.jsonc` rồi chạy tay `npx wrangler triggers deploy --config wrangler.jsonc` **trước khi** push: GitHub Actions hiện đưa được bản mới lên nhưng báo lỗi ở bước gắn đường dẫn.
 
 ## Xem thử trên máy
