@@ -37,7 +37,7 @@ function mayHuy(e){
   const b=e.querySelector('.bam button'),p=e.querySelector('.bam p'),con=e.querySelector('.sach span');let hen,buoc=0;
   const ve=k=>{clearTimeout(hen);e.classList.toggle('moi',buoc===3&&!k);buoc=k;['lan1','dang','xong'].forEach((c,i)=>e.classList.toggle(c,i+1===k));b.disabled=k===2;con.innerHTML=e.dataset.con;
     b.textContent=[e.dataset.nut,'Xoá hẳn nhé?','Đang xoá…','Xoá xong rồi'][k];p.textContent=['Bấm thử đi bạn','App hỏi lại cho chắc, bấm lần nữa là xoá','Chờ một tí…',e.dataset.xong+', không lấy lại được'][k];
-    if(k)hen=setTimeout(ve,[0,8000,calm?250:1950,9000][k],k===2?3:0)};
+    if(k)hen=setTimeout(ve,[0,8000,calm?250:1300,9000][k],k===2?3:0)};
   e.lai=()=>ve(0);b.onclick=()=>ve([1,2,2,0][buoc]);ve(0);
 }
 
@@ -45,9 +45,16 @@ function batDau(){
 all('.huy').forEach(mayHuy);
 all('[data-i]').forEach(e=>e.innerHTML=hinh(e.dataset.i));all('[data-m]').forEach(e=>e.innerHTML=mat(e.dataset.m));
 
-/* Kéo tới đâu hình chạy tới đó: .hien chờ ở .cho, hiện ra thì thành .chay */
+/* Kéo tới đâu hình chạy tới đó: .hien vừa ló lên thì đổi .cho thành .chay. Chữ và số phải luôn thấy được, hiệu ứng chỉ là
+   phần thêm: khách lướt nhanh, để chờ chạy xong mới hiện là khách lướt qua mất rồi */
 const io='IntersectionObserver'in window;
-all('.hien').forEach(e=>{if(calm||!io)return e.classList.add('chay');e.classList.add('cho');const o=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){o.disconnect();e.classList.remove('cho');e.classList.add('chay')}},{threshold:.28});o.observe(e)});
+if(calm||!io)all('.hien').forEach(e=>e.classList.add('chay'));
+else{const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.unobserve(x.target);x.target.classList.replace('cho','chay')}}),{rootMargin:'0px 0px -6% 0px'});all('.hien').forEach(e=>{e.classList.add('cho');o.observe(e)});
+ const n=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('nghi',!x.isIntersecting)),{rootMargin:'120px 0px'});all('section').forEach(e=>n.observe(e))}
+/* Đồng xu chạy hết chiều cao của khối */
+if('ResizeObserver'in window)all('.don').forEach(d=>new ResizeObserver(()=>d.style.setProperty('--h',d.clientHeight-140+'px')).observe(d));
+/* Trang mở xong thì tải luôn ảnh ở phía dưới, lướt tới là có sẵn */
+const tainot=()=>{if(!navigator.connection?.saveData)all('img[loading=lazy]').forEach(i=>i.loading='eager')};document.readyState==='complete'?tainot():addEventListener('load',tainot);
 
 /* Đầu trang đổi nền khi cuộn. Nút dưới đáy điện thoại chỉ hiện khi không thấy nút nào khác */
 let tick=0;const mark=()=>{tick=0;document.body.classList.toggle('run',scrollY>8)};addEventListener('scroll',()=>{tick=tick||requestAnimationFrame(mark)},{passive:true});mark();

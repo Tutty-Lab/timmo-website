@@ -141,11 +141,11 @@ $('khoan').innerHTML=pay.map(p=>`<li class="${p[1]}"><i class="ic" data-i="${p[0
 let xong=null,luot=0,taybam=false;
 function tinh(k){xong=k;const my=++luot,o=[...$('khoan').children],b=$('run'),
  dat1=i=>{if(my!==luot)return;const [,,,hoi,noi,n]=pay[i],t=o[i].querySelector('.tien');o[i].querySelector('small').textContent=k?noi:hoi;t.textContent=!k?'?':n===null?'đã trừ':n?(n<0?'−':'+')+dong(Math.abs(n)):dong(0);t.className='tien'+(k&&n?' vao'+(n<0?' tru':''):' nhat')},
- het=()=>{if(my!==luot)return;b.disabled=false;b.textContent=k?'Tính lại':'Tính lương';$('loiluong').textContent=k?'Lan mở máy mình ra cũng thấy y như thế':'Bấm thử đi bạn';$('mlabel').textContent='Lan nhận';const m=$('msum');m.className=k?'':'nhat';if(!k)return m.textContent='1.100đ?';if(calm)return m.textContent=dong(net);const t0=performance.now(),f=t=>{if(my!==luot)return;const x=Math.min(1,(t-t0)/700);m.textContent=x<1?dong(Math.round(net*(1-(1-x)**3))):dong(net);if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- if(!k||calm){pay.forEach((_,i)=>dat1(i));return het()}b.disabled=true;b.textContent='Đang tính…';pay.forEach((_,i)=>setTimeout(dat1,i*170,i));setTimeout(het,pay.length*170+80)}
-tinh(calm);$('run').onclick=()=>{taybam=true;if(xong){tinh(false);setTimeout(()=>tinh(true),500)}else tinh(true)};
-/* Xem hết phiếu mà chưa bấm thì Timmo tự tính một lần */
-if(!calm&&'IntersectionObserver'in window){let t;new IntersectionObserver(([e],o)=>{clearTimeout(t);if(taybam)return o.disconnect();if(e.isIntersecting)t=setTimeout(()=>{if(!taybam&&!xong)tinh(true);o.disconnect()},1800)},{threshold:1}).observe($('run'))}
+ het=()=>{if(my!==luot)return;b.disabled=false;b.textContent=k?'Tính lại':'Tính lương';$('loiluong').textContent=k?'Lan mở máy mình ra cũng thấy y như thế':'Bấm thử đi bạn';$('mlabel').textContent='Lan nhận';const m=$('msum');m.className=k?'':'nhat';if(!k)return m.textContent='1.100đ?';if(calm)return m.textContent=dong(net);const t0=performance.now(),f=t=>{if(my!==luot)return;const x=Math.min(1,(t-t0)/400);m.textContent=x<1?dong(Math.round(net*(1-(1-x)**3))):dong(net);if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+ if(!k||calm){pay.forEach((_,i)=>dat1(i));return het()}b.disabled=true;b.textContent='Đang tính…';pay.forEach((_,i)=>setTimeout(dat1,i*80,i));setTimeout(het,pay.length*80+60)}
+tinh(calm);$('run').onclick=()=>{taybam=true;if(xong){tinh(false);setTimeout(()=>tinh(true),350)}else tinh(true)};
+/* Phiếu vừa hiện ra một lát thì Timmo tự tính một lần, khách lướt nhanh cũng kịp thấy */
+if(!calm&&'IntersectionObserver'in window)new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>{if(!taybam&&!xong)tinh(true)},600)}},{threshold:.35}).observe(document.querySelector('.phieu'));
 
 
 /* Hai thợ làm chung một bộ: kéo từng 10% như trong app, ai được ít quá thì mặt buồn */

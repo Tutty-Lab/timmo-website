@@ -143,8 +143,8 @@ $('cong1').onclick=()=>{const them=got<DU;got=them?got+1:0;ve1(them)};ve1();
 {const N=21,o=(x,y)=>[[0,0],[N-7,0],[0,N-7]].some(([a,b])=>x>=a-1&&x<a+8&&y>=b-1&&y<b+8);let s='';for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!o(x,y)&&(x*7+y*13+x*y*5+(x^y)*3)%9<5)s+=`M${x} ${y}h1v1h-1z`;
 const mat1=[[0,0],[N-7,0],[0,N-7]].map(([a,b])=>`<path d="M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5z" fill-rule="evenodd"/><path d="M${a+2} ${b+2}h3v3h-3z"/>`).join('');$('hinhma').innerHTML=`<svg viewBox="0 0 ${N} ${N}" fill="currentColor"><path d="${s}"/>${mat1}</svg><i></i>`}
 /* Quét thử: bốn bước chạy lần lượt */
-let hen=[];$('quetthu').onclick=()=>{hen.forEach(clearTimeout);const d=$('don'),b=$('quetthu'),l=$('loiquet');d.classList.remove('xong','chay','cho');void d.offsetWidth;d.classList.add('chay');b.disabled=true;b.textContent='Đang quét…';l.textContent='Khách quét, gõ số, thợ xác nhận';
- hen=[setTimeout(()=>{d.classList.add('xong');b.disabled=false;b.textContent='Được 5 điểm';l.textContent='Xong rồi đấy. Anna có điểm trong máy.'},calm?0:2500),setTimeout(()=>{d.classList.remove('xong');b.textContent='Quét thử';l.textContent='Bấm thử đi bạn'},calm?6000:8500)]};
+let hen=[];$('quetthu').onclick=()=>{hen.forEach(clearTimeout);const d=$('don'),b=$('quetthu'),l=$('loiquet');d.classList.remove('xong','chay','cho','thu');void d.offsetWidth;d.classList.add('thu');b.disabled=true;b.textContent='Đang quét…';l.textContent='Khách quét, gõ số, thợ xác nhận';
+ hen=[setTimeout(()=>{d.classList.add('xong');b.disabled=false;b.textContent='Được 5 điểm';l.textContent='Xong rồi đấy. Anna có điểm trong máy.'},calm?0:1450),setTimeout(()=>{d.classList.remove('xong');b.textContent='Quét thử';l.textContent='Bấm thử đi bạn'},calm?6000:7500)]};
 
 /* Vòng khép kín: khách chạy một vòng rồi lại đặt lịch */
 const ban=$('ban1'),svg=$('duong'),chip=all('.bao',ban),tiem=ban.querySelector('.tiem');ban.insertAdjacentHTML('beforeend','<i class="mat di"></i>');const di=ban.querySelector('.di');di.innerHTML=mat('vang vui');let L=0,c=[],p0;
@@ -158,7 +158,7 @@ function gift(){const n=+$('need').value,g=+$('gift').value,t=n*45.9;$('needv').
 $('need').oninput=$('gift').oninput=gift;gift();
 
 batDau();
-new ResizeObserver(ve).observe(ban);document.fonts?.ready.then(ve);ve();if(!calm)chayDeu(ban,t=>dat((t/9500)%1));
+new ResizeObserver(ve).observe(ban);document.fonts?.ready.then(ve);ve();if(!calm)chayDeu(ban,t=>dat((t/7500)%1));
 }
 </script>
 </body>

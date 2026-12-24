@@ -173,7 +173,7 @@ duyet(0);$('nhan').onclick=()=>duyet(1);$('tuchoi').onclick=()=>duyet(2);
 const day=[['10:00','Sơn gel',0,'Mai'],['11:30','Dặm móng',0,'Hoa'],['13:00','Đắp móng mới',1,'Bạn quyết'],['15:00','Sơn gel',0,'Mai']];let nghi=false,st=0;
 function doi(k){clearTimeout(st);nghi=k;$('day').innerHTML=day.map(d=>`<p class="doi"><span>${d[0]} ${d[1]}<small>${d[2]?'Khách đòi đúng Lan':'Thợ nào cũng được'}</small></span><b>Lan</b></p>`).join('');
  const o=[...$('day').children],b=$('sick'),het=()=>{b.disabled=false;b.textContent=k?'Xem lại từ đầu':'Lan báo nghỉ';$('sickNote').textContent=k?'Giờ hẹn giữ nguyên. Khách đòi đúng Lan thì bạn đổi thợ hoặc gọi khách.':'Bấm thử xem khách của Lan sang ai.'};
- if(!k)return het();b.disabled=true;b.textContent='Đang xếp lại…';let i=0;const di=()=>{if(i<o.length){const n=o[i].lastChild;n.textContent=day[i][3];n.className=day[i][2]?'doichu':'roi';i++;st=setTimeout(di,calm?0:420)}else het()};di()}
+ if(!k)return het();b.disabled=true;b.textContent='Đang xếp lại…';let i=0;const di=()=>{if(i<o.length){const n=o[i].lastChild;n.textContent=day[i][3];n.className=day[i][2]?'doichu':'roi';i++;st=setTimeout(di,calm?0:200)}else het()};di()}
 doi(false);$('sick').onclick=()=>doi(!nghi);
 
 /* Xoá lịch đã qua: chọn tuần, tháng hoặc tất cả, giống trang Giải phóng bộ nhớ trong app */
