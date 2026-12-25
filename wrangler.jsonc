@@ -4,7 +4,13 @@
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "preview_urls": false,
-  "assets": { "binding": "ASSETS", "directory": "./site", "html_handling": "none" },
+  // Clip .mp4 phải qua worker.mjs trước, vì iPhone cần trả từng khúc. Các tệp khác lấy thẳng từ site/.
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./site",
+    "html_handling": "none",
+    "run_worker_first": ["/anh/*.mp4"]
+  },
   "d1_databases": [
     {
       "binding": "CONTACTS",

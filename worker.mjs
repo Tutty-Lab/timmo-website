@@ -31,6 +31,27 @@ async function enquire(request, env, url) {
   return json({ saved: true });
 }
 
+/** Clip .mp4: Safari trên iPhone chỉ phát khi máy chủ trả từng khúc (206), mà kho tệp tĩnh lúc nào cũng trả cả tệp. */
+async function chunked(request, found) {
+  const headers = new Headers(found.headers);
+  headers.set("Accept-Ranges", "bytes");
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") ?? "");
+  if (request.method !== "GET" || !range || (!range[1] && !range[2]))
+    return new Response(found.body, { status: 200, headers });
+  const data = await found.arrayBuffer();
+  const size = data.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  headers.delete("Content-Length");
+  if (start > end) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.set("Cache-Control", "no-store");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  return new Response(data.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -47,6 +68,7 @@ export default {
     // Trang Hướng dẫn đã bỏ: đường dẫn cũ đưa về trang chính.
     if (url.pathname === "/huong-dan.html") return Response.redirect(`${url.origin}/`, 302);
     const found = await env.ASSETS.fetch(request);
+    if (found.status === 200 && url.pathname.endsWith(".mp4")) return chunked(request, found);
     if (found.status !== 404) return found;
     // Lúc đang đổi bản, trang mới có thể gọi ảnh chưa có: đừng để máy khách nhớ lỗi 404 suốt 30 ngày.
     const headers = new Headers(found.headers);
