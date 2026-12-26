@@ -56,16 +56,22 @@
 </section>
 
 <section class="vong" id="dat-lich">
-  <div class="loi"><h2>Sắp đủ quà rồi, ai lại sang tiệm&nbsp;khác?</h2>
-  <p class="duoi">Khách đặt online, trước hẹn app nhắc, làm xong được cộng điểm. Tích điểm đi cùng đặt lịch thì khách cứ quay lại tiệm&nbsp;bạn.</p>
+  <div class="loi"><h2>Sắp đủ quà&nbsp;rồi, ai&nbsp;lại&nbsp;sang tiệm&nbsp;khác?</h2>
+  <p class="duoi">Tích điểm đi cùng đặt lịch thì khách cứ quay&nbsp;lại&nbsp;tiệm&nbsp;bạn.</p>
   <a class="xem" href="/dat-lich.html">Xem đặt lịch</a></div>
-  <div class="ban1" id="ban1">
-    <svg class="duong" id="duong" aria-hidden="true"></svg>
-    <figure class="tiem"><img src="/anh/tay-mau.webp" width="1050" height="1299" loading="lazy" alt="Bộ móng khách vừa làm xong"><figcaption><b>Tiệm bạn</b>Khách lại đến</figcaption></figure>
-    <p class="bao d v1"><i class="ic" data-i="lich"></i><span><b>Đặt lịch</b>Khách chọn giờ</span></p>
-    <p class="bao noi g v2"><i class="ic" data-i="chuong"></i><span><b>Trước hẹn</b>App nhắc khách</span></p>
-    <p class="bao noi t v3"><i class="ic" data-i="sao"></i><span><b>Làm xong</b>Được cộng điểm</span></p>
-    <p class="bao q v4"><i class="ic" data-i="qua"></i><span><b>Đủ điểm</b>Có quà lần sau</span></p>
+  <div class="he">
+    <div class="khep">
+      <svg class="day" aria-hidden="true"><rect width="100%" height="100%" rx="36"/><rect class="sang" width="100%" height="100%" rx="36" pathLength="100"/></svg>
+      <ol>
+        <li class="d" style="--d:-.12"><a href="/dat-lich.html"><h3><b>1</b><span>Khách tự đặt&nbsp;lịch</span></h3><div class="ui gio3"><span>10:00</span><span>11:30</span><span class="nay1">14:00</span></div></a></li>
+        <li class="g" style="--d:.13"><a href="/dat-lich.html#bo-hen"><h3><b>2</b><span>Trước hẹn app&nbsp;nhắc</span></h3><div class="ui hai2"><i class="nay1" data-i="thu"></i><p><b>Mai 14:00</b></p><p><span>Đã nhắc Anna</span></p></div></a></li>
+        <li class="t" style="--d:.38"><a href="#quet"><h3><b>3</b><span>Làm xong, cộng&nbsp;điểm</span></h3><div class="ui"><p class="tem7" role="img" aria-label="7 trên 10 điểm"><i></i><i></i><i></i><i></i><i></i><i></i><i class="nay1"></i><i class="chua"></i><i class="chua"></i><i class="chua"></i></p><p>Còn 3 điểm nữa</p></div></a></li>
+        <li class="q" style="--d:.63"><a href="#qua"><h3><b>4</b><span>Đủ điểm có&nbsp;quà</span></h3><div class="ui hai2"><i class="nay1" data-i="qua"></i><p><b>Giảm 10%</b></p><p><span>cho lần sau</span></p></div></a></li>
+      </ol>
+      <figure><img src="/anh/tay-mau.webp" width="1050" height="1299" loading="lazy" alt="Bộ móng khách vừa làm xong"><figcaption>Tiệm bạn</figcaption></figure>
+      <p class="ben ben1">Khách quay&nbsp;lại</p><p class="ben ben2">Khách đến&nbsp;làm</p>
+      <div aria-hidden="true"><svg class="mt m1" viewBox="0 0 24 24"><path d="M5 12h13M12.500 6.500L18 12l-5.500 5.500"/></svg><svg class="mt m2" viewBox="0 0 24 24"><path d="M12 5v13M6.500 12.500L12 18l5.500-5.500"/></svg><svg class="mt m3" viewBox="0 0 24 24"><path d="M19 12H6M11.500 6.500L6 12l5.500 5.500"/></svg><svg class="mt m4" viewBox="0 0 24 24"><path d="M12 19V6M6.500 11.500L12 6l5.500 5.500"/></svg></div>
+    </div>
   </div>
 </section>
 
@@ -147,19 +153,11 @@ const mat1=[[0,0],[N-7,0],[0,N-7]].map(([a,b])=>`<path d="M${a} ${b}h7v7h-7zM${a
 let hen=[];$('quetthu').onclick=()=>{hen.forEach(clearTimeout);const d=$('don'),b=$('quetthu'),l=$('loiquet');d.classList.remove('xong','chay','cho','thu');void d.offsetWidth;d.classList.add('thu');b.disabled=true;b.textContent='Đang quét…';l.textContent='Khách quét, nhập email, thợ xác nhận';
  hen=[setTimeout(()=>{d.classList.add('xong');b.disabled=false;b.textContent='Được 5 điểm';l.textContent='Xong rồi đấy. Anna có điểm trong máy.'},calm?0:1450),setTimeout(()=>{d.classList.remove('xong');b.textContent='Quét thử';l.textContent='Bạn bấm thử xem'},calm?6000:7500)]};
 
-/* Vòng khép kín: khách chạy một vòng rồi lại đặt lịch */
-const ban=$('ban1'),svg=$('duong'),chip=all('.bao',ban),tiem=ban.querySelector('.tiem');ban.insertAdjacentHTML('beforeend','<i class="mat di"></i>');const di=ban.querySelector('.di');di.innerHTML=mat('vang vui');let L=0,c=[],p0;
-function ve(){const R=70,o=ban.getBoundingClientRect(),h=e=>{const r=e.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,X:r.right-o.left,Y:r.bottom-o.top}},k=chip.map(h),hub=h(tiem),x=30,X=o.width-30,y=(k[0].y+k[0].Y)/2,Y=(k[2].y+k[2].Y)/2,
- d=`M${x} ${(y+Y)/2}V${y+R}A${R} ${R} 0 0 1 ${x+R} ${y}H${X-R}A${R} ${R} 0 0 1 ${X} ${y+R}V${Y-R}A${R} ${R} 0 0 1 ${X-R} ${Y}H${x+R}A${R} ${R} 0 0 1 ${x} ${Y-R}Z`;
- svg.innerHTML=`<path class="nen" d="${d}"/><path id="p0" d="${d}"/>`;p0=$('p0');svg.insertAdjacentHTML('beforeend',muiTen(p0,(a,b)=>k.some(r=>a>r.x-10&&a<r.X+10&&b>r.y-10&&b<r.Y+10)));L=p0.getTotalLength();c=k.map(r=>ganNhat(p0,(r.x+r.X)/2,(r.y+r.Y)/2));if(calm)dat(.02)}
-function dat(p){const q=p0.getPointAtLength(L*p);di.style.transform=`translate(${q.x}px,${q.y}px)`;chip.forEach((e,i)=>e.classList.toggle('on',Math.abs(p-c[i])<.06))}
-
 /* Quà bằng bao nhiêu phần trăm tiền khách đã làm, mỗi lần 45,90đ */
 function gift(){const n=+$('need').value,g=+$('gift').value,t=n*45.9;$('needv').textContent=n+' lần';$('giftv').textContent=dong(g);$('spent').textContent=`số tiền khách đã làm: ${n} lần, ${dong(t)}`;$('share').textContent=(g/t*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %';const [a,b]=$('phan').children;a.style.flexGrow=g;b.style.flexGrow=t-g;$('phan').setAttribute('aria-label',`Quà ${dong(g)} trên ${dong(t)}`);fill($('need'));fill($('gift'))}
 $('need').oninput=$('gift').oninput=gift;gift();
 
 batDau();
-new ResizeObserver(ve).observe(ban);document.fonts?.ready.then(ve);ve();if(!calm)chayDeu(ban,t=>dat((t/7500)%1));
 }
 </script>
 </body>

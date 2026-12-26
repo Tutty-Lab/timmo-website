@@ -11,13 +11,6 @@ const toc={vang:['#efb340','<circle cx="24" cy="6" r="6.500"/><circle cx="24" cy
 toc.do=['#a2433a',...toc.vang.slice(1)];toc.ngan=['#33261f','<path d="M9.500 30C5 4 43 4 38.500 30z"/>','<path d="M10.300 27C8.500 9 21 7.500 27 8.500c8 .5 12.500 7 10.700 18.500-1.700-3.200-2.700-5.800-3.200-9-5.500 2.500-14 2.700-20 .5-1 3.200-2 5.500-4.200 8.500z"/>'];
 const mat=m=>{const [c,vui]=[toc[m.split(' ')[0]],m.endsWith('vui')];return `<svg viewBox="-3 -5 54 54" aria-hidden="true"><g fill="${c[0]}">${c[1]}</g><ellipse cx="24" cy="28" rx="13" ry="13.500" fill="#ffdcc6"/><g fill="${c[0]}">${c[2]}</g><circle cx="18.800" cy="28.500" r="1.900" fill="#33211b"/><circle cx="29.200" cy="28.500" r="1.900" fill="#33211b"/>`+(vui?'<path d="M17.500 33h13c-.6 4-3.200 6-6.500 6s-5.900-2-6.500-6z" fill="#b8324a"/><circle cx="14.500" cy="33" r="2.200" fill="#ff9f8c" opacity=".6"/><circle cx="33.500" cy="33" r="2.200" fill="#ff9f8c" opacity=".6"/>':'<path d="M18.800 37.800c2.600-4 7.800-4 10.400 0M15.500 25.300l5-2M32.500 25.300l-5-2" fill="none" stroke="#7a3328" stroke-width="2.200" stroke-linecap="round"/>')+'</svg>'};
 
-/* Mũi tên dọc một con đường (path p), bỏ chỗ nào ban(x,y) báo có thẻ đè lên */
-const muiTen=(p,ban)=>{const L=p.getTotalLength(),n=Math.round(L/38);let s='';for(let i=0;i<n;i++){const l=(i+.5)*L/n,q=p.getPointAtLength(l),u=p.getPointAtLength(Math.min(L,l+1));if(!ban(q.x,q.y))s+=`<path class="mui" style="--i:${i}" d="M-3.500-6.500L3.500 0L-3.500 6.500" transform="translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) rotate(${(Math.atan2(u.y-q.y,u.x-q.x)*57.296).toFixed(1)})"/>`}return s};
-/* Điểm trên đường gần (x,y) nhất, tính từ 0 đến 1 */
-const ganNhat=(p,x,y)=>{const L=p.getTotalLength();let m=1e9,w=0;for(let i=0;i<=120;i++){const q=p.getPointAtLength(L*i/120),d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;w=i/120}}return w};
-/* Chạy f(thời gian) đều đều, chỉ khi e đang nằm trên màn hình */
-const chayDeu=(e,f)=>{let t=1500,truoc=0,thay=true;if('IntersectionObserver'in window)new IntersectionObserver(l=>thay=l[l.length-1].isIntersecting).observe(e);const g=now=>{if(thay){t+=Math.min(60,now-(truoc||now));f(t)}truoc=now;requestAnimationFrame(g)};requestAnimationFrame(g)};
-
 /* Clip hiện sẵn trên trang, khách chỉ việc ấn Play: <figure class="chieu"><video src="/anh/ten.mp4" poster="/bia/ten.webp" controls playsinline preload="none" aria-label="…"></video></figure>.
    Ấn là chạy tại chỗ, có tiếng, có sẵn thanh tua của máy. Clip khác đang chạy thì dừng, lướt đi chỗ khác cũng dừng. Hết clip lại hiện hình đầu với nút Play */
 function chieu(e){
